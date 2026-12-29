@@ -142,6 +142,7 @@ fun ListenTogetherScreen(
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
+    val uiResources = androidx.compose.ui.platform.LocalResources.current
     val clipboard = LocalClipboardManager.current
     val scope = rememberCoroutineScope()
 
@@ -207,7 +208,7 @@ fun ListenTogetherScreen(
         state.code?.let { partyCode ->
             val message = inviteLinkFor(partyCode) +
                 System.lineSeparator() + System.lineSeparator() +
-                context.getString(R.string.listen_together_share_text, partyCode)
+                uiResources.getString(R.string.listen_together_share_text, partyCode)
             context.startActivity(
                 Intent.createChooser(
                     Intent(Intent.ACTION_SEND).apply {
@@ -478,7 +479,7 @@ fun ListenTogetherScreen(
                         clipboard.setText(AnnotatedString(state.code.orEmpty()))
                         Toast.makeText(
                             context,
-                            context.getString(R.string.copy_code),
+                            uiResources.getString(R.string.copy_code),
                             Toast.LENGTH_SHORT,
                         ).show()
                     },

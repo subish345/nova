@@ -119,6 +119,7 @@ android {
         buildConfigField("String", "WEBSITE_URL", websiteUrl.asBuildConfigString())
         buildConfigField("String", "COMMUNITY_URL", communityUrl.asBuildConfigString())
         buildConfigField("String", "JAM_INVITE_ORIGIN", jamInviteOrigin.asBuildConfigString())
+        manifestPlaceholders["verifyJamInvite"] = jamInviteHost.isNotEmpty().toString()
         manifestPlaceholders["jamInviteScheme"] = if (jamInviteHost.isNotEmpty()) "https" else "nova-unconfigured"
         manifestPlaceholders["jamInviteHost"] = jamInviteHost.ifEmpty { "invite.invalid" }
         // Which release assets are this app's: the phone and TV APKs ship in

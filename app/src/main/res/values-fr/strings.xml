@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">Nova</string>
     <string name="playback_channel_name">Lecture en cours</string>
     <string name="download_channel_name">Téléchargements</string>
@@ -1542,7 +1542,8 @@
     <string name="replay_year_opener_end">sur Nova</string>
     <string name="replay_year_opener_detail">Redécouvrez ce que vous avez écouté.</string>
     <string name="replay_year_minutes_start">Cette année, vous avez écouté de la musique pendant</string>
-    <plurals name="replay_year_minutes_word">
+    <!-- Replay shows the number separately from each unit label. -->
+    <plurals name="replay_year_minutes_word" tools:ignore="ImpliedQuantity">
         <item quantity="one">minute</item>
         <item quantity="other">minutes</item>
     </plurals>
@@ -1577,15 +1578,15 @@
     <string name="replay_year_albums">Les albums qui vous ont accompagné</string>
     <string name="replay_year_months">Votre année mois par mois</string>
     <string name="replay_year_discovery_start">Cette année, vous avez exploré</string>
-    <plurals name="replay_year_songs_word">
+    <plurals name="replay_year_songs_word" tools:ignore="ImpliedQuantity">
         <item quantity="one">titre</item>
         <item quantity="other">titres</item>
     </plurals>
-    <plurals name="replay_year_artists_word">
+    <plurals name="replay_year_artists_word" tools:ignore="ImpliedQuantity">
         <item quantity="one">artiste</item>
         <item quantity="other">artistes</item>
     </plurals>
-    <plurals name="replay_year_albums_word">
+    <plurals name="replay_year_albums_word" tools:ignore="ImpliedQuantity">
         <item quantity="one">album</item>
         <item quantity="other">albums</item>
     </plurals>

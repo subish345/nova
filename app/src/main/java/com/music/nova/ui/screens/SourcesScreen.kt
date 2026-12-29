@@ -405,6 +405,7 @@ private fun RemoteLibrarySection(
     onDisconnect: () -> Unit,
 ) {
     val context = LocalContext.current
+    val uiResources = androidx.compose.ui.platform.LocalResources.current
     val scope = rememberCoroutineScope()
     var testing by remember { mutableStateOf(false) }
     var testResult by remember { mutableStateOf<String?>(null) }
@@ -427,12 +428,12 @@ private fun RemoteLibrarySection(
                     scope.launch {
                         onTest().fold(
                             onSuccess = {
-                                testResult = context.getString(R.string.connected)
+                                testResult = uiResources.getString(R.string.connected)
                             },
                             onFailure = {
-                                testResult = context.getString(
+                                testResult = uiResources.getString(
                                     testFailedRes,
-                                    it.message ?: context.getString(R.string.failed),
+                                    it.message ?: uiResources.getString(R.string.failed),
                                 )
                             },
                         )

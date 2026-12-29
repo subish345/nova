@@ -169,7 +169,9 @@ class AndroidPlayerHost(context: Context) : PlayerHost {
         val cast by CastController.state.collectAsStateWithLifecycle()
         // While casting, no local output of this phone is the one playing,
         // so none of them is lit; the Cast row is.
-        return if (cast.casting) outputs.map { it.copy(isActive = false) } else outputs
+        return androidx.compose.runtime.remember(outputs, cast.casting) {
+            if (cast.casting) outputs.map { it.copy(isActive = false) } else outputs
+        }
     }
 
     @Composable

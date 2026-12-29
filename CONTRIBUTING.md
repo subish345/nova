@@ -1,6 +1,6 @@
-# Contributing to Niko Music
+# Contributing to Nova
 
-Thank you for contributing to Niko Music. Follow these guidelines to ensure an efficient development and review process.
+Thank you for contributing to Nova. Follow these guidelines to ensure an efficient development and review process.
 
 ## Proposing Contributions
 - Substantial features, refactors, or UI redesigns should normally be discussed before implementation. Open an issue in the repository to outline your proposal.
@@ -52,7 +52,7 @@ Windows:
 
 Run a specific test:
 ```bash
-./gradlew testDevDebugUnitTest --tests "com.music.nikomusic.playback.audio.DirectAudioStreamingRegressionTest"
+./gradlew testDevDebugUnitTest --tests "com.music.nova.playback.audio.DirectAudioStreamingRegressionTest"
 ```
 
 ## Code Quality
@@ -71,6 +71,6 @@ Distinguish clearly between source metadata, decoder format, internal DSP format
 All pull requests require review and approval by repository maintainers before merging. Maintainers review changes for correctness, architecture fit, and maintainability.
 
 ## Dependencies and Licensing
-Niko Music is licensed under the **GNU General Public License v3.0 (GPLv3)**.
+Nova is licensed under the **GNU General Public License v3.0 (GPLv3)**.
 
 All contributed code and dependencies must be strictly compatible with GPLv3. Avoid introducing external dependencies unless strictly necessary; any new dependency must be evaluated for necessity, binary size, and license compliance.

@@ -1,5 +1,6 @@
 package com.music.nova.ui
 
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.music.nova.R
@@ -20,7 +21,7 @@ fun AddonBlockedAlert(hazeState: HazeState, song: Song, onDismiss: () -> Unit) {
     val addon = SourceRegistry.parseTrackKey(song.videoId)
         ?.let { (configId, _) -> SourceRegistry.config(configId)?.displayName }
         ?: stringResource(R.string.search_source_addons)
-    val metered = AppSettings.meteredConnection.value == true
+    val metered = AppSettings.meteredConnection.collectAsStateWithLifecycle().value == true
     val effectiveQuality = AppSettings.effectiveAudioQuality
     val message = stringResource(
         R.string.addon_blocked_quality,

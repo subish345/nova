@@ -93,6 +93,7 @@ internal fun AndroidLyricsShareSheet(
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
+    val uiResources = androidx.compose.ui.platform.LocalResources.current
     val scope = rememberCoroutineScope()
     val haptics = rememberHaptics()
 
@@ -378,7 +379,7 @@ internal fun AndroidLyricsShareSheet(
                                     saved = false
                                 } else {
                                     context.startActivity(
-                                        Intent.createChooser(send, context.getString(R.string.share_your_lyrics)),
+                                        Intent.createChooser(send, uiResources.getString(R.string.share_your_lyrics)),
                                     )
                                 }
                             }

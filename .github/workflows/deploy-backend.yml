@@ -38,7 +38,7 @@ jobs:
           printf '%s\n' "$KEY" | tr -d '\r' > ~/.ssh/deploy
           printf '%s\n' "$KNOWN_HOSTS" | tr -d '\r' > ~/.ssh/known_hosts
           chmod 600 ~/.ssh/deploy ~/.ssh/known_hosts
-          # The key is pinned to /usr/local/sbin/nikomusic-deploy on the VM.
+          # The key is restricted to the deployment command on the VM.
           ssh -i ~/.ssh/deploy -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=20 deploy@"$HOST"
       - name: Health check
         if: ${{ vars.BACKEND_HEALTHCHECK_URL != '' }}

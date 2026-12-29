@@ -3,6 +3,8 @@ package com.music.nova
 import com.music.nova.data.sources.SourceStream
 import com.music.nova.data.sources.StreamFormat
 import com.music.nova.data.sources.StreamLengthProbe
+import java.net.InetAddress
+import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.runBlocking
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
@@ -20,7 +22,7 @@ class StreamLengthProbeTest {
 
     @Before
     fun setUp() {
-        server = MockWebServer().apply { start() }
+        server = MockWebServer().apply { start(InetAddress.getByName("127.0.0.1"), 0) }
     }
 
     @After
@@ -60,9 +62,9 @@ class StreamLengthProbeTest {
     @Test
     fun `reads the total from a ranged answer`() = runBlocking {
         server.enqueue(MockResponse().setResponseCode(206).setHeader("Content-Range", "bytes 0-0/480000").setBody("x"))
-        val bytes = StreamLengthProbe.bytesOf(SourceStream(server.url("/a.mp3").toString(), headers = mapOf("X-T" to "1")))
+        val bytes = StreamLengthProbe.bytesOf(SourceStream("http://127.0.0.1:${server.port}/a.mp3", headers = mapOf("X-T" to "1")))
         assertEquals(480_000L, bytes)
-        val request = server.takeRequest()
+        val request = checkNotNull(server.takeRequest(2, TimeUnit.SECONDS))
         assertEquals("bytes=0-0", request.getHeader("Range"))
         assertEquals("1", request.getHeader("X-T"))
     }
@@ -70,12 +72,12 @@ class StreamLengthProbeTest {
     @Test
     fun `reads the length from a server that ignores the range`() = runBlocking {
         server.enqueue(MockResponse().setResponseCode(200).setBody("0123456789"))
-        assertEquals(10L, StreamLengthProbe.bytesOf(SourceStream(server.url("/a.mp3").toString())))
+        assertEquals(10L, StreamLengthProbe.bytesOf(SourceStream("http://127.0.0.1:${server.port}/a.mp3")))
     }
 
     @Test
     fun `a failed probe is unmeasured`() = runBlocking {
         server.enqueue(MockResponse().setResponseCode(403))
-        assertNull(StreamLengthProbe.bytesOf(SourceStream(server.url("/a.mp3").toString())))
+        assertNull(StreamLengthProbe.bytesOf(SourceStream("http://127.0.0.1:${server.port}/a.mp3")))
     }
 }

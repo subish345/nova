@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">Nova</string>
     <string name="playback_channel_name">Сейчас играет</string>
     <string name="download_channel_name">Загрузки</string>
@@ -1575,7 +1575,8 @@
     <string name="replay_year_opener_end">в Nova</string>
     <string name="replay_year_opener_detail">Вспомните, что вы слушали.</string>
     <string name="replay_year_minutes_start">В этом году вы слушали музыку</string>
-    <plurals name="replay_year_minutes_word">
+    <!-- Replay shows the number separately from each unit label. -->
+    <plurals name="replay_year_minutes_word" tools:ignore="ImpliedQuantity">
         <item quantity="one">минуту</item>
         <item quantity="few">минуты</item>
         <item quantity="many">минут</item>
@@ -1614,19 +1615,19 @@
     <string name="replay_year_albums">Альбомы, которыми вы жили</string>
     <string name="replay_year_months">Ваш год по месяцам</string>
     <string name="replay_year_discovery_start">В этом году вы открыли для себя</string>
-    <plurals name="replay_year_songs_word">
+    <plurals name="replay_year_songs_word" tools:ignore="ImpliedQuantity">
         <item quantity="one">песню</item>
         <item quantity="few">песни</item>
         <item quantity="many">песен</item>
         <item quantity="other">песни</item>
     </plurals>
-    <plurals name="replay_year_artists_word">
+    <plurals name="replay_year_artists_word" tools:ignore="ImpliedQuantity">
         <item quantity="one">исполнителя</item>
         <item quantity="few">исполнителей</item>
         <item quantity="many">исполнителей</item>
         <item quantity="other">исполнителя</item>
     </plurals>
-    <plurals name="replay_year_albums_word">
+    <plurals name="replay_year_albums_word" tools:ignore="ImpliedQuantity">
         <item quantity="one">альбом</item>
         <item quantity="few">альбома</item>
         <item quantity="many">альбомов</item>

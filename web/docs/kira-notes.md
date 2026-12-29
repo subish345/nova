@@ -76,7 +76,7 @@ Nova's Android version binds the token to the session's visitor data for the pla
   - Requests whose response is `application/vnd.yt-ump` are read by `SabrUmpProcessor`.
   - The processor extracts the segment Shaka asked for, then **aborts** the rest of the response to save bandwidth.
   - It has a request timeout and abort handling, and `makeResponse` maps 401/403 to CRITICAL errors and the rest to RECOVERABLE.
-- **Audio only for NikoMusic:** load the same SABR manifest but restrict Shaka to audio (`player.configure({ ... })` with video disabled, or filter the video adaptation sets out of the generated MPD). Prefer itag 251 (Opus), fall back to 140 (AAC).
+- **Audio only for Nova:** load the same SABR manifest but restrict Shaka to audio (`player.configure({ ... })` with video disabled, or filter the video adaptation sets out of the generated MPD). Prefer itag 251 (Opus), fall back to 140 (AAC).
   - The minimal example `googlevideo/examples/sabr-shaka-example` is the smallest starting point.
   - We render into an `<audio>` element.
 

@@ -15,8 +15,6 @@ Android 8.0+ (API 26+) · Android Auto · Web (Chromium & Firefox 128+) · Go Ba
 
 </div>
 
-> **Nova** is modified from [Niko Music](https://github.com/beswinjoe/nikomusic) under the GNU General Public License v3.0. All original copyright and license notices apply.
-
 ---
 
 [Install](#install-nova) · [Discovery](#on-device-daily-discovery) · [Listening rooms](#listen-together) · [Downloads](#lossless-audio-and-downloads) · [Build](#getting-started) · [CI](#github-actions) · [Troubleshooting](#troubleshooting)
@@ -33,7 +31,7 @@ The CI artifact is a debug build. Android requires the same package and signing 
 
 | Goal | Where to go |
 | --- | --- |
-| Browse music | Home → Search → Explore → Library → Radio is the tab order. Home shows featured releases, moods and Daily Discovery. |
+| Browse music | Home → Explore → Search → Library → Radio is the tab order. Home shows featured releases, moods and Daily Discovery. |
 | Open the player | Tap the mini player. The glass background follows the cover art. Use the controls below the timeline for lyrics, output and the queue. |
 | Change the launcher icon | Settings → Miscellaneous → App icon. Choose Default to restore the round N. Android themed icons depend on launcher support. |
 | Play your files | Settings → Local Music. Select your music folder and grant audio access when prompted. |
@@ -291,7 +289,7 @@ The default build has no default party, AI, presence, add-on verification, model
 
 Private use does not make streaming offline. Network features still communicate with their respective providers. No credentials, hosting, signing secrets or service accounts were added. Internet-hosted Listen Together, presence, add-on verification, and Last.fm depend on separate service configuration. Android AutoMix uses the original model download mechanism. The weights are included in the source under `app/src/main/assets/`, but the APK excludes them and needs a configured model URL for full beat analysis.
 
-The [original README](README-UPSTREAM.md) documents the upstream project and credits. Its release links refer to the original app. The [GPLv3 license](LICENSE), the [web AutoMix license](web/app/src/playback/automix/LICENSE) and the included third-party notices remain in this copy.
+Nova uses the [GPLv3 license](LICENSE). See the [web AutoMix license](web/app/src/playback/automix/LICENSE) and the included third-party notices for additional terms.
 
 ### Build-time configuration
 
@@ -342,4 +340,4 @@ All five GitHub Actions jobs passed on that revision across the [Android APK bui
 
 Nova is an independent third-party audio player and is **not** affiliated with, endorsed by, or connected to Google, YouTube Music, Spotify, Discord, or any third-party service. It does not host or redistribute copyrighted media; users are responsible for complying with applicable laws and platform terms.
 
-Licensed under the **GNU General Public License v3.0 (GPLv3)**. See [`LICENSE`](LICENSE) for details. Upstream Niko Music credit: [@beswinjoe](MAINTAINERS.md).
+Licensed under the **GNU General Public License v3.0 (GPLv3)**. See [`LICENSE`](LICENSE) for details.

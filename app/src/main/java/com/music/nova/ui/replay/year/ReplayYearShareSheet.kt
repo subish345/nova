@@ -66,6 +66,7 @@ import kotlinx.coroutines.launch
 @Composable
 fun ReplayYearShareSheet(year: ReplayYear, slide: YearSlide, onDismiss: () -> Unit) {
     val context = LocalContext.current
+    val uiResources = androidx.compose.ui.platform.LocalResources.current
     val scope = rememberCoroutineScope()
     val layer = rememberGraphicsLayer()
     var picture by remember { mutableStateOf<Bitmap?>(null) }
@@ -166,7 +167,7 @@ fun ReplayYearShareSheet(year: ReplayYear, slide: YearSlide, onDismiss: () -> Un
                 scope.launch {
                     val uri = cacheForSharing(context, image, fileName = "replay-year.png") ?: return@launch
                     context.startActivity(
-                        Intent.createChooser(sendIntent(uri), context.getString(R.string.share_your_replay)),
+                        Intent.createChooser(sendIntent(uri), uiResources.getString(R.string.share_your_replay)),
                     )
                     onDismiss()
                 }

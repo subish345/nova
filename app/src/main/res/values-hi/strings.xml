@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">Nova</string>
     <string name="playback_channel_name">अभी चल रहा है</string>
     <string name="download_channel_name">डाउनलोड</string>
@@ -1541,7 +1541,8 @@
     <string name="replay_year_opener_end">Nova पर</string>
     <string name="replay_year_opener_detail">आइए देखें आपने क्या सुना।</string>
     <string name="replay_year_minutes_start">इस साल आपने संगीत सुना</string>
-    <plurals name="replay_year_minutes_word">
+    <!-- Replay shows the number separately from each unit label. -->
+    <plurals name="replay_year_minutes_word" tools:ignore="ImpliedQuantity">
         <item quantity="one">मिनट</item>
         <item quantity="other">मिनट</item>
     </plurals>
@@ -1576,15 +1577,15 @@
     <string name="replay_year_albums">आपके साथ रहे एल्बम</string>
     <string name="replay_year_months">आपका साल, महीने दर महीने</string>
     <string name="replay_year_discovery_start">इस साल आपने खोजे</string>
-    <plurals name="replay_year_songs_word">
+    <plurals name="replay_year_songs_word" tools:ignore="ImpliedQuantity">
         <item quantity="one">गाना</item>
         <item quantity="other">गाने</item>
     </plurals>
-    <plurals name="replay_year_artists_word">
+    <plurals name="replay_year_artists_word" tools:ignore="ImpliedQuantity">
         <item quantity="one">कलाकार</item>
         <item quantity="other">कलाकार</item>
     </plurals>
-    <plurals name="replay_year_albums_word">
+    <plurals name="replay_year_albums_word" tools:ignore="ImpliedQuantity">
         <item quantity="one">एल्बम</item>
         <item quantity="other">एल्बम</item>
     </plurals>
