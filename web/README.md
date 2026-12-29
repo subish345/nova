@@ -11,6 +11,10 @@ The web player and its companion browser extension. The plan, and the decisions 
 | `fixtures/` | Real captured responses for parser tests (see its README) |
 | `scripts/` | `capture-fixtures.mjs` |
 
+## Daily Discovery
+
+The web player ranks tracks already available in the [Home snapshot](app/src/pages/HomePage.tsx) using the browser’s local taste profile. It does not upload the profile to the optional AI endpoint. Streaming, online catalog requests and connecting an account still use their providers. The Android and browser mixes are independent.
+
 ## Setup
 
 Node 22 or newer. pnpm comes through corepack, so nothing needs a global install:
@@ -61,7 +65,7 @@ Then open `http://localhost:5173/extension`. It shows "Installed", with the vers
 |---|---|---|
 | `NOVA_SITE_ORIGINS` | extension build | `http://localhost:5173` in local builds; required for `NOVA_STORE_BUILD=1`. Comma-separated origins the extension serves |
 | `NOVA_STORE_BUILD=1` | extension build | Leaves out the dev `key` for a Chrome Web Store upload and requires explicit `NOVA_SITE_ORIGINS` |
-| `NOVA_PROJECT_URL` | extension build | Empty (optional repository or homepage URL for Discord presence & manifest `homepage_url`) |
+| `NOVA_PROJECT_URL` | extension build | Empty (optional repository or homepage URL for manifest `homepage_url`) |
 | `NOVA_FIREFOX_EXTENSION_ID` | extension build | `extension@nova.local` (override with your signed AMO extension ID) |
 | `VITE_EXTENSION_ID_CHROMIUM` | app (`app/.env.local`) | The pinned dev id. Set it for a store-built extension |
 | `VITE_ANDROID_APP_URL` | app | Empty (hides the external Android download link unless set) |
