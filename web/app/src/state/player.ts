@@ -1,4 +1,4 @@
-import type { DetectedExtension } from '@nikomusic/shared/bridge';
+import type { DetectedExtension } from '@nova/shared/bridge';
 import { create } from 'zustand';
 import type { Track } from '@/data/music/types';
 import { extensionQueryKey } from '@/extension/useExtension';
@@ -120,7 +120,7 @@ interface PlayerState extends Settings {
 
 // ---- Settings, kept across visits ---------------------------------------------------
 
-const SETTINGS_KEY = 'nikomusic:player';
+const SETTINGS_KEY = 'nova:player';
 const DEFAULT_SETTINGS: Settings = {
   shuffle: false,
   repeat: 'off',
@@ -285,7 +285,7 @@ function getDecks(): Promise<Deck[]> {
     });
     applyVolumes();
     // For browser-driven tests: the elements aren't in the DOM.
-    if (import.meta.env.DEV) Object.defineProperty(window, '__nikoMusicAudio', { get: getAudio, configurable: true });
+    if (import.meta.env.DEV) Object.defineProperty(window, '__novaMusicAudio', { get: getAudio, configurable: true });
     return decks;
   })();
   return decksPromise;
@@ -372,7 +372,7 @@ function ensureAutomix(): Promise<AutomixGraph | null> {
     );
     graph = built;
     applyVolumes();
-    if (import.meta.env.DEV) Object.assign(window, { __nikoMusicAutomix: built, __nikoMusicAnalyzer: analyzer });
+    if (import.meta.env.DEV) Object.assign(window, { __novaMusicAutomix: built, __novaMusicAnalyzer: analyzer });
     return built;
   });
   return graphPromise;
@@ -775,10 +775,10 @@ export const usePlayer = create<PlayerState>()((set, get) => ({
   },
 }));
 
-// For browser-driven tests, next to __nikoMusicAudio.
+// For browser-driven tests, next to __novaMusicAudio.
 if (import.meta.env.DEV) {
   Object.assign(window, {
-    __nikoMusicPlayer: usePlayer,
+    __novaMusicPlayer: usePlayer,
     // AutoMix's analysis self-test: expect BPM ≈ 123.93 and Camelot 8A.
     __automixSelfTest: () => import('@/playback/automix/analysis/selftest').then((m) => m.analysisSelfTest()),
   });
@@ -868,7 +868,7 @@ async function startAt(at: number, { startSec = 0, auto = false, autoplay = true
       index: at,
       nowPlaying: { ...hintOf(entry.track), title: entry.track.title || 'Can’t play this here yet' },
       status: 'error',
-      error: 'YouTube playback needs the Niko Music extension.',
+      error: 'YouTube playback needs the Nova extension.',
     });
     return;
   }

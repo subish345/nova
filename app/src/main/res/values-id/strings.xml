@@ -133,7 +133,7 @@
     <string name="widget_previous">Sebelumnya</string>
     <string name="widget_artwork">Sampul album</string>
     <string name="widget_nothing_played">Belum ada yang diputar</string>
-    <string name="widget_open_nikomusic">Buka Nova</string>
+    <string name="widget_open_nova">Buka Nova</string>
     <string name="widget_preview_title">Judul lagu</string>
     <string name="widget_preview_artist">Artis</string>
     <string name="widget_pill_label">Sedang diputar 4×1</string>
@@ -160,7 +160,7 @@
     <string name="cancel_all">Batalkan semua</string>
     <string name="language">Bahasa</string>
     <string name="app_language">Bahasa aplikasi</string>
-    <string name="app_language_description">Pilih bahasa yang digunakan NikoMusic.</string>
+    <string name="app_language_description">Pilih bahasa yang digunakan Nova.</string>
     <string name="english">Inggris</string>
     <string name="spanish">Spanyol</string>
     <string name="french">Prancis</string>
@@ -295,7 +295,7 @@
     <string name="discord_presence_footer">Kartu diperbarui saat trek, posisi, atau status pemutaran berubah. Kartu akan hilang saat pemutaran berhenti.</string>
     <string name="discord_show_audio_quality">Tampilkan kualitas audio</string>
     <string name="discord_show_audio_quality_subtitle">Spesifikasi Hi-Res, lossless, dan Dolby di kartu status</string>
-    <string name="discord_sign_in_footer">Masuk akan membuka halaman login Discord. Tidak ada yang diketik ke NikoMusic.</string>
+    <string name="discord_sign_in_footer">Masuk akan membuka halaman login Discord. Tidak ada yang diketik ke Nova.</string>
     <string name="discord_token">Token Discord</string>
     <string name="discord_token_description">Tempel token akun Discord Anda. Token ini tetap terenkripsi di perangkat ini dan hanya dikirim ke Discord.</string>
     <string name="discord_token_rejected">Discord menolak token tersebut.</string>
@@ -330,7 +330,7 @@
     <string name="downloads_finished">Unduhan · selesai</string>
     <string name="downloading_progress">Mengunduh · %1$d%%</string>
     <string name="starting">Memulai</string>
-    <string name="saved_to_nikomusic_folder">Disimpan ke Music/NikoMusic</string>
+    <string name="saved_to_nova_folder">Disimpan ke Music/Nova</string>
     <string name="nothing_downloading">Tidak ada yang sedang diunduh</string>
     <string name="nothing_to_explore">Belum ada yang bisa dijelajahi saat ini</string>
     <string name="no_youtube_music_results">Tidak ada hasil dari YouTube Music</string>
@@ -664,7 +664,7 @@
     </plurals>
     <string name="no_local_albums">Belum ada yang termasuk album atau playlist di sini. Unduh album atau playlist lengkap dan akan muncul di sini.</string>
     <string name="play_your_replay">Putar Replay Anda</string>
-    <string name="counted_on_device_with_nikomusic">Dihitung di perangkat ini dengan Nova</string>
+    <string name="counted_on_device_with_nova">Dihitung di perangkat ini dengan Nova</string>
     <string name="this_month">Bulan ini</string>
     <string name="this_year">Tahun ini</string>
     <string name="all_time">Sepanjang waktu</string>
@@ -752,7 +752,7 @@
     <string name="listen_together_custom_server_dialog_message">Pesta ini di-host di server eksternal:\n\n%1$s\n\nMau mengganti server pesta dan ikut pesta %2$s?</string>
     <string name="listen_together_custom_server_switch_and_join">Ganti &amp; Ikut</string>
     <string name="listen_together_official_server_dialog_title">Beralih ke server resmi?</string>
-    <string name="listen_together_official_server_dialog_message">Pesta ini di-host di server resmi NikoMusic.\n\nMau kembali ke server resmi dan ikut pesta %1$s?</string>
+    <string name="listen_together_official_server_dialog_message">Pesta ini di-host di server resmi Nova.\n\nMau kembali ke server resmi dan ikut pesta %1$s?</string>
     <string name="listen_together_switch_failed_stayed_in_party">Gagal ikut pesta: %1$s. Tetap di pesta %2$s.</string>
     <string name="listen_together_switch_failed">Gagal ikut pesta: %1$s.</string>
     <string name="listen_together_ping">%1$d ms</string>
@@ -1330,6 +1330,7 @@
     <string name="search_source_addons">Addon</string>
     <string name="search_addons_none">Tidak ada addon yang aktif. Tambahkan satu di Pengaturan → Sumber.</string>
     <string name="app_icon">Ikon aplikasi</string>
+    <string name="app_icon_themed_hint">Saat ikon bertema aktif, peluncur yang kompatibel menampilkan huruf N Nova dengan warna sistem.</string>
     <string name="app_icon_default">Default</string>
     <string name="show_queue_history">Tampilkan riwayat antrean</string>
     <string name="show_queue_history_subtitle">Menampilkan hingga 25 lagu yang sudah diputar di atas “Sedang diputar” di antrean</string>
@@ -1395,7 +1396,7 @@
     <string name="bit_perfect_output">Output bit-perfect</string>
     <string name="bit_perfect_bypassed_footer">Output bit-perfect sudah siap, jadi pengaturan yang redup dilewati dan versi Dolby Atmos tidak diminta. Semuanya berfungsi lagi saat DAC dilepas atau mode dimatikan.</string>
     <string name="bit_perfect_sheet_warning">Mengirim trek ke DAC tanpa perubahan. Equalizer, normalisasi kenyaringan, crossfade, Automix, kecepatan putar, dan volume Nova dilewati.</string>
-    <string name="bit_perfect_mode_off_subtitle">Audio melewati mixer Android dan efek NikoMusic.</string>
+    <string name="bit_perfect_mode_off_subtitle">Audio melewati mixer Android dan efek Nova.</string>
     <string name="bit_perfect_mode_usb_android">DAC USB</string>
     <string name="bit_perfect_mode_usb_android_subtitle">Android 14 membuka DAC pada rate dan kedalaman bit masing-masing trek, tanpa mixing atau resampling.</string>
     <string name="bit_perfect_requires_android_14">Memerlukan Android 14 atau lebih baru</string>
@@ -1574,17 +1575,17 @@
     <string name="daily_discovery_loading">Memilih penemuan hari ini…</string>
     <string name="daily_discovery_empty">Putar atau sukai beberapa lagu agar rekomendasi AI lebih sesuai.</string>
     <string name="daily_discovery_offline_cached">Offline · Menampilkan pilihan tersimpan</string>
-    <string name="daily_discovery_offline_empty">Anda sedang offline. Hubungkan kembali untuk memuat Penemuan Harian.</string>
+    <string name="daily_discovery_offline_empty">Unduh musik atau tambahkan lagu lokal untuk membuat mix offline.</string>
     <string name="daily_discovery_opt_in_title">Buka Penemuan Harian dengan AI</string>
-    <string name="daily_discovery_opt_in_body">Aktifkan personalisasi AI untuk menemukan artis baru setiap hari berdasarkan favorit, lagu yang dilewati, suasana hati, serta tempo dan energi AutoMix. Hanya ringkasan selera anonim yang dikirim, bukan akun Google atau seluruh riwayat Anda.</string>
+    <string name="daily_discovery_opt_in_body">Nova membuat mix harian di perangkat ini dari riwayat, lagu favorit, lagu yang dilewati, dan musik tersimpan. Profil selera dan tanggapan Anda tetap di sini.</string>
     <string name="daily_discovery_enable_ai">Aktifkan Penemuan AI</string>
     <string name="daily_discovery_privacy_controls">Privasi dan AI</string>
     <string name="daily_discovery_privacy_title">Personalisasi AI dan privasi</string>
-    <string name="daily_discovery_privacy_subtitle">Kurasi transparan di server dengan kendali penuh di tangan Anda</string>
-    <string name="daily_discovery_privacy_body">Saat diaktifkan, Nova hanya mengirim ringkasan lagu teratas, artis favorit, genre, suasana hati, rata-rata tempo dan energi, serta tanggapan Anda ke server kurasi. Kunci API tidak disimpan di aplikasi.</string>
+    <string name="daily_discovery_privacy_subtitle">Personalisasi di perangkat ini</string>
+    <string name="daily_discovery_privacy_body">Nova membuat mix harian di perangkat ini dari riwayat, lagu favorit, lagu yang dilewati, dan musik tersimpan. Profil selera dan tanggapan Anda tetap di sini.</string>
     <string name="daily_discovery_privacy_never_sent">Token masuk Google, alamat email, waktu dengar terperinci, dan pengenal pribadi tidak pernah dikirim.</string>
     <string name="daily_discovery_ai_personalization">Penemuan Harian dengan AI</string>
-    <string name="daily_discovery_ai_personalization_subtitle">Kirim ringkasan selera anonim ke server AI</string>
+    <string name="daily_discovery_ai_personalization_subtitle">Personalisasi di perangkat ini</string>
     <string name="daily_discovery_show_on_home">Sembunyikan Penemuan Harian</string>
     <string name="daily_discovery_show_on_home_subtitle">Hapus bagian Penemuan Harian dari Beranda</string>
     <string name="daily_discovery_clear_data">Hapus tanggapan selera dan cache AI</string>

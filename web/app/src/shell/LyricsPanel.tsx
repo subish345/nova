@@ -34,7 +34,7 @@ type AmLyricsElement = HTMLElement & {
 const HIDE_FOOTER = '.lyrics-footer { visibility: hidden !important; pointer-events: none !important; }';
 
 /** The phone's lyric typeface (@font-face in styles/global.css), then the app's. */
-const LYRIC_FONT = "'NikoMusic SF Pro Display', 'DM Sans', system-ui, sans-serif";
+const LYRIC_FONT = "'Nova SF Pro Display', 'DM Sans', system-ui, sans-serif";
 
 let lyricFont: Promise<void> | null = null;
 let lyricFontLoaded = false;
@@ -83,8 +83,8 @@ const FAR_LINES =
  * side panel keeps the library's own sizes.
  */
 const FULL_SIZE =
-  ':host([data-full]) .lyrics-container { --lyplus-font-size-base: var(--nikomusic-lyric-size, 34px);' +
-  ' --am-lyrics-line-height: 1.2; --am-lyrics-line-spacing: calc(var(--nikomusic-lyric-size, 34px) * 0.7);' +
+  ':host([data-full]) .lyrics-container { --lyplus-font-size-base: var(--nova-lyric-size, 34px);' +
+  ' --am-lyrics-line-height: 1.2; --am-lyrics-line-spacing: calc(var(--nova-lyric-size, 34px) * 0.7);' +
   ' --lyrics-scroll-padding-top: 30%; --am-lyrics-inline-padding: 0px; }';
 const PAUSED_CSS = ':host([data-paused]) * { animation-play-state: paused !important; transition: none !important; }';
 
@@ -436,7 +436,7 @@ function CanvasBackdrop({ url }: { url: string }) {
 const panel = 'group/panel relative isolate flex min-h-0 flex-1 flex-col overflow-hidden';
 // The full-screen player's column (report §7): lines 26px, then 30px from 980px, 36px from 1320px and 42px from 1680px.
 const fullSizes =
-  '[--nikomusic-lyric-size:26px] min-[980px]:[--nikomusic-lyric-size:30px] min-[1320px]:[--nikomusic-lyric-size:36px] min-[1680px]:[--nikomusic-lyric-size:42px]';
+  '[--nova-lyric-size:26px] min-[980px]:[--nova-lyric-size:30px] min-[1320px]:[--nova-lyric-size:36px] min-[1680px]:[--nova-lyric-size:42px]';
 
 /**
  * The lyrics, with their provider picker and empty states: the side panel

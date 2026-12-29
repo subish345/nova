@@ -147,7 +147,7 @@
     <string name="widget_previous">Önceki</string>
     <string name="widget_artwork">Albüm kapağı</string>
     <string name="widget_nothing_played">Henüz bir şey çalınmadı</string>
-    <string name="widget_open_nikomusic">Nova\'u Aç</string>
+    <string name="widget_open_nova">Nova\'u Aç</string>
     <string name="widget_preview_title">Şarkı adı</string>
     <string name="widget_preview_artist">Sanatçı</string>
     <string name="widget_pill_label">Şu an çalıyor 4×1</string>
@@ -362,7 +362,7 @@
     <string name="starting">Başlatılıyor</string>
     <string name="start_radio">Radyoyu başlat</string>
     <string name="radio_started">%1$s radyosu başlatıldı</string>
-    <string name="saved_to_nikomusic_folder">Müzik/NikoMusic klasörüne kaydedildi</string>
+    <string name="saved_to_nova_folder">Müzik/Nova klasörüne kaydedildi</string>
     <string name="nothing_downloading">İndirilen bir şey yok</string>
     <string name="nothing_to_explore">Şu anda keşfedilecek bir şey yok</string>
     <string name="no_youtube_music_results">YouTube Music\'ten sonuç yok</string>
@@ -714,7 +714,7 @@
     </plurals>
     <string name="no_local_albums">Burada henüz bir albüme veya çalma listesine ait bir şey yok. Tam bir albüm veya çalma listesi indir, burada görünecek.</string>
     <string name="play_your_replay">Replay\'ini çal</string>
-    <string name="counted_on_device_with_nikomusic">Bu cihazda Nova ile sayıldı</string>
+    <string name="counted_on_device_with_nova">Bu cihazda Nova ile sayıldı</string>
     <string name="this_month">Bu ay</string>
     <string name="this_year">Bu yıl</string>
     <string name="all_time">Tüm zamanlar</string>
@@ -819,7 +819,7 @@
     <string name="listen_together_custom_server_dialog_message">Bu parti harici bir sunucuda barındırılıyor:\n\n%1$s\n\nParti sunucunu değiştirip %2$s partisine katılmak istiyor musun?</string>
     <string name="listen_together_custom_server_switch_and_join">Değiştir ve katıl</string>
     <string name="listen_together_official_server_dialog_title">Resmi sunucuya geçilsin mi?</string>
-    <string name="listen_together_official_server_dialog_message">Bu parti resmi Niko Music sunucusunda barındırılıyor.\n\nResmi sunucuya geri dönüp %1$s partisine katılmak istiyor musun?</string>
+    <string name="listen_together_official_server_dialog_message">Bu parti resmi Nova sunucusunda barındırılıyor.\n\nResmi sunucuya geri dönüp %1$s partisine katılmak istiyor musun?</string>
     <string name="listen_together_switch_failed_stayed_in_party">Partiye katılınamadı: %1$s. %2$s partisinde kalmaya devam ediyorsun.</string>
     <string name="listen_together_switch_failed">Partiye katılınamadı: %1$s.</string>
     <string name="listen_together_ping">%1$d ms</string>
@@ -1319,6 +1319,7 @@
     <string name="search_source_addons">Eklentiler</string>
     <string name="search_addons_none">Etkin eklenti yok. Ayarlar → Kaynaklar bölümünden bir tane ekleyin.</string>
     <string name="app_icon">Uygulama simgesi</string>
+    <string name="app_icon_themed_hint">Temalı simgeler açıkken desteklenen başlatıcılar Nova logosundaki N harfini sistem renklerinde gösterir.</string>
     <string name="app_icon_default">Varsayılan</string>
     <string name="show_queue_history">Sıra geçmişini göster</string>
     <string name="show_queue_history_subtitle">Sırada “Şimdi çalıyor” öğesinin üstünde daha önce çalınan en fazla 25 şarkıyı gösterir</string>
@@ -1560,17 +1561,17 @@
     <string name="daily_discovery_loading">Bugünün keşifleri seçiliyor…</string>
     <string name="daily_discovery_empty">Daha iyi yapay zekâ önerileri için birkaç şarkı dinle veya beğen.</string>
     <string name="daily_discovery_offline_cached">Çevrimdışı · Kaydedilen Günlük Keşif gösteriliyor</string>
-    <string name="daily_discovery_offline_empty">Çevrimdışısın. Bugünün keşiflerini yüklemek için yeniden bağlan.</string>
+    <string name="daily_discovery_offline_empty">Çevrimdışı miks için müzik indirin veya yerel şarkılar ekleyin.</string>
     <string name="daily_discovery_opt_in_title">Yapay zekâ ile Günlük Keşfi aç</string>
-    <string name="daily_discovery_opt_in_body">Favorilerin, atladığın parçalar, ruh hâlin ve AutoMix temposu ve enerjisine göre her gün yeni sanatçılar keşfetmek için kişiselleştirmeyi aç. Yalnızca anonim bir zevk özeti gönderilir. Google hesabın ve tüm geçmişin gönderilmez.</string>
+    <string name="daily_discovery_opt_in_body">Nova dinleme geçmişiniz, beğenileriniz, atladığınız şarkılar ve kayıtlı müziklerinizle günlük miksinizi bu cihazda oluşturur. Tercihleriniz ve geri bildirimleriniz burada kalır.</string>
     <string name="daily_discovery_enable_ai">Yapay zekâ keşfini aç</string>
     <string name="daily_discovery_privacy_controls">Gizlilik ve yapay zekâ</string>
     <string name="daily_discovery_privacy_title">Yapay zekâ ile kişiselleştirme ve gizlilik</string>
-    <string name="daily_discovery_privacy_subtitle">Denetimi sende olan şeffaf sunucu seçkisi</string>
-    <string name="daily_discovery_privacy_body">Açıldığında Nova sunucuya yalnızca favori parçaların, sanatçıların, türlerin, ruh hâlin, ortalama tempo ve enerji ile keşif geri bildirimlerinin özetini gönderir. API anahtarları uygulamada saklanmaz.</string>
+    <string name="daily_discovery_privacy_subtitle">Bu cihazda kişiselleştirme</string>
+    <string name="daily_discovery_privacy_body">Nova dinleme geçmişiniz, beğenileriniz, atladığınız şarkılar ve kayıtlı müziklerinizle günlük miksinizi bu cihazda oluşturur. Tercihleriniz ve geri bildirimleriniz burada kalır.</string>
     <string name="daily_discovery_privacy_never_sent">Google oturum belirtecin, e-posta adresin, tam dinleme zamanların ve kişisel tanımlayıcıların asla gönderilmez.</string>
     <string name="daily_discovery_ai_personalization">Yapay zekâ destekli Günlük Keşif</string>
-    <string name="daily_discovery_ai_personalization_subtitle">Anonim zevk özetlerini yapay zekâ sunucusuna gönder</string>
+    <string name="daily_discovery_ai_personalization_subtitle">Bu cihazda kişiselleştirme</string>
     <string name="daily_discovery_show_on_home">Günlük Keşfi gizle</string>
     <string name="daily_discovery_show_on_home_subtitle">Günlük Keşif bölümünü ana sayfadan kaldır</string>
     <string name="daily_discovery_clear_data">Zevk geri bildirimini ve önbelleği temizle</string>

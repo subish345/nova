@@ -13,11 +13,11 @@ import (
 
 	"github.com/gorilla/websocket"
 
-	"nikomusic/backend/ai"
-	"nikomusic/backend/clock"
-	"nikomusic/backend/config"
-	"nikomusic/backend/presence"
-	"nikomusic/backend/protocol"
+	"nova/backend/ai"
+	"nova/backend/clock"
+	"nova/backend/config"
+	"nova/backend/presence"
+	"nova/backend/protocol"
 )
 
 func setupTestServer() *httptest.Server {
@@ -506,7 +506,7 @@ func TestInviteLanding(t *testing.T) {
 	_, _ = buf.ReadFrom(resActive.Body)
 	content := buf.String()
 
-	expectedDeepLinkPrefix := "nikomusic://party/" + code
+	expectedDeepLinkPrefix := "nova://party/" + code
 	if !strings.Contains(content, expectedDeepLinkPrefix) {
 		t.Errorf("Expected HTML content to contain deep link %s", expectedDeepLinkPrefix)
 	}

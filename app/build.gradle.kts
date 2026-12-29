@@ -56,7 +56,7 @@ val listenTogetherServer: String = propOrEnv("LISTEN_TOGETHER_SERVER").trimEnd('
 val addonAuthServer: String = propOrEnv("ADDON_AUTH_SERVER").trimEnd('/')
 
 val presenceEndpoint: String = propOrEnv("PRESENCE_ENDPOINT")
-val githubRepository: String = propOrEnv("GITHUB_REPOSITORY")
+val githubRepository: String = propOrEnv("NOVA_GITHUB_REPOSITORY")
 val projectUrl: String = propOrEnv(
     "PROJECT_URL",
     if (githubRepository.isNotEmpty()) "https://github.com/$githubRepository" else "",
@@ -81,10 +81,10 @@ val jamInviteHost: String = propOrEnv(
 )
 
 // Version properties are defined in the root build.gradle.kts.
-val betaSuffix = rootProject.extra["nikomusicBetaSuffix"] as String
+val betaSuffix = rootProject.extra["novaBetaSuffix"] as String
 
 android {
-    namespace = "com.music.nikomusic"
+    namespace = "com.music.nova"
     // InnerTubeX's AAR requires compiling against 37; targetSdk (runtime behaviour) stays 36.
     compileSdk = 37
 
@@ -97,13 +97,13 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.music.nova.player"
+        applicationId = "com.music.nova"
         // 26 keeps reach wide; real-time blur (RenderEffect) kicks in on API 31+,
         // Haze falls back to a translucent scrim below that.
         minSdk = 26
         targetSdk = 36
-        versionCode = rootProject.extra["nikomusicVersionCode"] as Int
-        versionName = rootProject.extra["nikomusicVersionName"] as String
+        versionCode = rootProject.extra["novaVersionCode"] as Int
+        versionName = rootProject.extra["novaVersionName"] as String
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -119,7 +119,7 @@ android {
         buildConfigField("String", "WEBSITE_URL", websiteUrl.asBuildConfigString())
         buildConfigField("String", "COMMUNITY_URL", communityUrl.asBuildConfigString())
         buildConfigField("String", "JAM_INVITE_ORIGIN", jamInviteOrigin.asBuildConfigString())
-        manifestPlaceholders["jamInviteScheme"] = if (jamInviteHost.isNotEmpty()) "https" else "nikomusic-unconfigured"
+        manifestPlaceholders["jamInviteScheme"] = if (jamInviteHost.isNotEmpty()) "https" else "nova-unconfigured"
         manifestPlaceholders["jamInviteHost"] = jamInviteHost.ifEmpty { "invite.invalid" }
         // Which release assets are this app's: the phone and TV APKs ship in
         // the same GitHub release, told apart by file name. See
@@ -150,13 +150,12 @@ android {
     productFlavors {
         create("dev") {
             dimension = "env"
-            applicationId = "com.music.nova.player.dev"
+            applicationId = "com.dev.nova"
             buildConfigField("String", "UPDATE_APK_PREFIX", "\"NovaDev-\"")
-            resValue("string", "app_name", "Nova Dev")
         }
         create("prod") {
             dimension = "env"
-            // Matches defaultConfig — this is the package already shipped/installed.
+            // Uses the Nova application ID from defaultConfig.
         }
     }
 
@@ -388,7 +387,7 @@ dependencies {
     // a camera scanner and an Activity with it, and nothing here reads a code —
     // a party is joined by tapping somebody else's link or typing six
     // characters. This produces the bit matrix; the drawing is ours, in
-    // [com.music.nikomusic.ui.components.QrCode], so the result is styled like
+    // [com.music.nova.ui.components.QrCode], so the result is styled like
     // the rest of the app rather than a stock black-and-white bitmap.
     implementation("com.google.zxing:core:3.5.3")
 
@@ -455,13 +454,13 @@ dependencies {
     // ---- Casting: Google Cast sender + the route discovery it sits on ----
     // The framework and the router only. media3-cast is left out on purpose:
     // its CastPlayer hands the receiver whatever URI a MediaItem carries, and
-    // ours are `nikomusic://` addresses that only the service's resolver can
-    // turn into a real stream — see [com.music.nikomusic.playback.cast.CastPlayback].
+    // ours are `nova://` addresses that only the service's resolver can
+    // turn into a real stream — see [com.music.nova.playback.cast.CastPlayback].
     implementation("com.google.android.gms:play-services-cast-framework:22.2.0")
     implementation("androidx.mediarouter:mediarouter:1.8.1")
 
     // ---- Google Drive backup: the device's own Google sign-in ----
-    // See com.music.nikomusic.data.backup.DriveAuth. Only the authorization
+    // See com.music.nova.data.backup.DriveAuth. Only the authorization
     // client: Drive itself is three REST calls over OkHttp, which is far
     // lighter than the google-api-services-drive client and its HTTP stack.
     implementation("com.google.android.gms:play-services-auth:21.3.0")
@@ -501,10 +500,10 @@ val verifyDevInstall = tasks.register("verifyDevInstall") {
             .drop(1)
             .mapNotNull { line -> line.split('\t').takeIf { it.size == 2 && it[1] == "device" }?.get(0) }
         serials.forEach { serial ->
-            logger.lifecycle("verifyDevInstall: compiling com.dev.nikomusic on $serial")
+            logger.lifecycle("verifyDevInstall: compiling com.dev.nova on $serial")
             ProcessBuilder(
                 adbPath, "-s", serial, "shell", "cmd", "package", "compile",
-                "-m", "verify", "-f", "com.dev.nikomusic",
+                "-m", "verify", "-f", "com.dev.nova",
             ).inheritIO().start().waitFor()
         }
     }

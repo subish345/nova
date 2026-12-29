@@ -104,8 +104,8 @@ export class PartyError extends Error {
 
 // ---- Settings: the server, a nickname -------------------------------------------------
 
-const SETTINGS_KEY = 'nikomusic:party';
-const SESSION_KEY = 'nikomusic:party-session';
+const SETTINGS_KEY = 'nova:party';
+const SESSION_KEY = 'nova:party-session';
 
 interface Settings {
   customServer: string;
@@ -124,7 +124,7 @@ export function savePartySettings(change: Partial<Settings>): void {
   localStorage.setItem(SETTINGS_KEY, JSON.stringify({ ...partySettings(), ...change }));
 }
 
-/** The server parties are made on: the custom one if set, else NikoMusic's. */
+/** The server parties are made on: the custom one if set, else Nova's. */
 export function idleServer(): string {
   return sanitizeServerUrl(partySettings().customServer) ?? DEFAULT_SERVER;
 }
@@ -136,10 +136,10 @@ let server: string | null = null;
 export const clock = new ServerClock();
 
 function deviceId(): string {
-  let id = localStorage.getItem('nikomusic:deviceId');
+  let id = localStorage.getItem('nova:deviceId');
   if (!id) {
     id = crypto.randomUUID();
-    localStorage.setItem('nikomusic:deviceId', id);
+    localStorage.setItem('nova:deviceId', id);
   }
   return id;
 }
@@ -307,7 +307,7 @@ export function partyServer(): string | null {
 
 // ---- Recent kicks (a door that stays shut on this device for a day) ------------------------
 
-const KICKS_KEY = 'nikomusic:party-kicked';
+const KICKS_KEY = 'nova:party-kicked';
 
 function recentKicks(): Record<string, number> {
   try {
@@ -413,7 +413,7 @@ function connect(): void {
     const { code } = useParty.getState();
     if (id !== loopId || !code || !token || !server) return;
     useParty.setState({ connection: 'connecting' });
-    const ws = new WebSocket(`${server.replace(/^http/, 'ws')}/ws/parties/${code}`, ['nikomusic.v1', `nikomusic.token.${token}`]);
+    const ws = new WebSocket(`${server.replace(/^http/, 'ws')}/ws/parties/${code}`, ['nova.v1', `nova.token.${token}`]);
     socket = ws;
     let opened = false;
     ws.onopen = () => {

@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="app/src/main/res/mipmap-xxxhdpi/ic_launcher.webp" alt="Nova app icon" width="112" />
+<img src="app/src/main/res/drawable-nodpi/nova_round.png" alt="Nova app icon" width="112" />
 
 # Nova
 
-**A violet, ash, near-black, and green Android music player — with KMP shared core, native audio DSP, a Go Listen Together server, and a web player + browser extension.**
+**Android music player with on-device recommendations, offline listening and shared Wi-Fi rooms. Includes a web player and browser extension.**
 
 [![Build Nova APK](https://github.com/subish345/nova/actions/workflows/android.yml/badge.svg)](https://github.com/subish345/nova/actions/workflows/android.yml)
 [![Check](https://github.com/subish345/nova/actions/workflows/check.yml/badge.svg)](https://github.com/subish345/nova/actions/workflows/check.yml)
@@ -19,6 +19,12 @@ Android 8.0+ (API 26+) · Android Auto · Web (Chromium & Firefox 128+) · Go Ba
 
 ---
 
+## On-device Daily Discovery
+
+Daily Discovery ranks music locally. It uses downloads, local tracks available with existing permissions, complete cached recordings and, while connected, catalog metadata already loaded by other screens. It never asks a music service or an AI provider for personalized candidates. With a small library the mix can have fewer than 24 tracks. The same controls manage automatic personalization and manual refresh. Feedback stays in the app’s private Discovery store, excluded from Android backup. Clearing it leaves downloads and listening history intact.
+
+The browser ranks its own Home snapshot locally too. The standalone Go server retains its separate optional AI API for compatibility. The Android room library excludes the server entry point and AI integration. Streaming, explicit online actions, account sync and other services outside Discovery retain their usual network behavior.
+
 ## Features
 
 <table>
@@ -28,7 +34,7 @@ Android 8.0+ (API 26+) · Android Auto · Web (Chromium & Firefox 128+) · Go Ba
 ### Playback & Audio
 - Stream, search, and browse YouTube Music with gapless playback and 0–12 s crossfade.
 - Multi-source resolution with pluggable JS modules (`QuickJS`), optional Hi-Res FLAC/ALAC addons, opt-in JioSaavn, local library, SMB2/3, and WebDAV.
-- **Automix** — on-device DSP beat/tempo analysis, ONNX Runtime models (downloaded on first use), and LoopMix transitions via Signalsmith Stretch.
+- **Automix** — on-device DSP beat/tempo analysis, ONNX Runtime models (requires a configured model URL on Android), and LoopMix transitions via Signalsmith Stretch.
 - **Bit-perfect output** — AAudio exclusive via Oboe and a direct userspace USB Audio Class driver (`libusb`) with DoP support.
 - Custom FFmpeg fallback decoder (ALAC, AC-3, E-AC-3 / Atmos, AC-4, TrueHD, DTS) and 1-bit DSD/DST playback.
 - Speed control (0.5×–2.0×), skip silence, parametric EQ, loudness normalization, spatial audio, sleep timer, and Stats for Nerds.
@@ -37,11 +43,11 @@ Android 8.0+ (API 26+) · Android Auto · Web (Chromium & Firefox 128+) · Go Ba
     <td width="50%" valign="top">
 
 ### Experience & Connectivity
-- Custom **Nova** Material 3 theme (violet `#C6A4FF`, ash `#302D35`, near-black `#0D0C10`, green `#1DB954`) + frosted-glass Haze UI (with scrim fallback below Android 12).
+- Artwork-responsive glass player, violet controls, 23 selectable launcher icons and Android themed icons.
 - Word/syllable-synced lyrics from 12+ providers with on-demand translation and animated album canvas.
 - Offline downloads with embedded metadata, plus opt-in background **PlaylistSync** (`syncDownloadedPlaylists` and `downloadLikedSongs`, both off by default).
-- **Listen Together** party sync over WebSockets (up to 5 devices, NTP-style clock offset).
-- Google/YouTube Music sign-in, Spotify library import, Discord Rich Presence, Last.fm/ListenBrainz scrobbling, Google Drive backup, and Replay stats.
+- **Listen Together** party sync over WebSockets (2–10 listeners, QR and link invitations).
+- Google/YouTube Music sign-in, Spotify library import, Last.fm/ListenBrainz scrobbling, Google Drive backup, and Replay stats.
 - Android Auto (`MediaLibraryService`), Google Cast, home-screen widgets (2×2, 4×2, 4×1), Quick Settings tile, and 20+ locales.
 
     </td>
@@ -49,6 +55,26 @@ Android 8.0+ (API 26+) · Android Auto · Web (Chromium & Firefox 128+) · Go Ba
 </table>
 
 ---
+
+## Glass player and listening rooms
+
+Open Settings from the profile icon on Home.
+
+* **Settings → Listen together** lets a guest create a room on a trusted private Wi-Fi network. Choose **Host on Wi-Fi**, set a nickname and capacity from two to ten, then share the QR code or link. Friends using this version of Nova can scan the code with their camera, import a screenshot in **Join by QR or link**, or paste the invite. Review the host address and confirm the room before joining.
+* The host needs a private IPv4 address on Wi-Fi. Client isolation, guest networks and firewalls can prevent a connection. The host must keep Nova running. Leaving closes the room. The local HTTP page hands a browser off to Nova. The app uses the per-room certificate fingerprint carried in the invite for the HTTPS and WebSocket connections. Use a trusted network. For remote listeners, configure an accessible HTTPS deployment of the included Go server under **Use your own server**. No public deployment is included.
+* Participants exchange playback position, controls and track metadata. Each device needs access to the same recording. Nova does not share downloaded audio files with other participants. Private files on one phone are not automatically available on another.
+* **Settings → Sources → Open Goldberg Variations** offers 31 [FLAC files](https://archive.org/details/OpenGoldbergVariations) from [Kimiko Ishizaka’s public-domain Bach recording](https://opengoldbergvariations.org/). Variations 27 and 28 share one file. Tap the title to stream or the download arrow to save a copy. Transfers can be large. Each completed transfer is checked against the file size and digest published by the archive. This catalogue is independent of the quality available from other providers.
+* **Downloads** uses a SQLite index called `nova-offline.db` for file locations and metadata. Audio stays in existing app storage or the selected export destination. The compatibility index lets older downloads migrate without re-downloading the audio. Local Music and its folder selection stay separate.
+* **Settings → Performance** includes Light, System default and High performance. Light requests 60 Hz where supported and reduces effects and analysis load. System default releases the refresh-rate request and follows Battery Saver, motion settings and personal preferences. High performance starts at the fastest supported rate, restores effects and increases the AutoMix processing budget. It respects disabled Android animations. Device-wide restrictions are controlled by Android. Changing individual effect or analysis preferences returns to System default.
+* **Account & integrations** remains optional for these features. Connect accounts only when using the associated service.
+
+### Rebuild the Wi-Fi host
+
+The Android source includes prebuilt room libraries for all three supported ABIs. To regenerate them after editing the backend, use Go 1.27, a Linux x86_64 build machine and Android NDK 28.2.13676358. Set `ANDROID_NDK_HOME` to override the NDK path. From the Nova root run the following before building the APK.
+
+```sh
+(cd backend && go test ./... && ./build-android.sh)
+```
 
 ## Supported Platforms
 
@@ -68,7 +94,7 @@ Android 8.0+ (API 26+) · Android Auto · Web (Chromium & Firefox 128+) · Go Ba
 
 | Directory | Stack | Role |
 | --- | --- | --- |
-| `app/` | Kotlin, Jetpack Compose, Media3, C/C++ (NDK/CMake), XML | Android application (`com.music.nova.player` / `.dev`) |
+| `app/` | Kotlin, Jetpack Compose, Media3, C/C++ (NDK/CMake), XML | Android application (`com.music.nova` / `com.dev.nova`) |
 | `shared/` | Kotlin Multiplatform (Android + JVM) | Shared models, InnerTube client, lyrics providers, Daily Discovery, recommendation & sync logic |
 | `sharedUi/` | Compose Multiplatform (Android + JVM) | Shared UI components and localized resources |
 | `native/` & `app/src/main/cpp/` | C / C++17 | DSP audio analyzer, mel/STFT front-ends, LoopMix, DSD/DST, Oboe exclusive & `libusb` USB DAC drivers |
@@ -148,6 +174,30 @@ To grab a built APK without compiling locally, open the **Actions** tab → **Bu
 - **Variables:** `LISTEN_TOGETHER_SERVER`, `ADDON_AUTH_SERVER`, `AUTOMIX_MODELS_BASE_URL`, `PRESENCE_ENDPOINT`, `JAM_INVITE_ORIGIN`.
 
 ---
+
+## Where to edit the UI
+
+| To change | Start here |
+| --- | --- |
+| Welcome screens | [OnboardingScreen.kt](app/src/main/java/com/music/nova/ui/onboarding/OnboardingScreen.kt) |
+| Navigation | [MainActivity.kt](app/src/main/java/com/music/nova/MainActivity.kt) |
+| Colors and theme | [Theme.kt](app/src/main/java/com/music/nova/ui/theme/Theme.kt) |
+| Home, search and library | [Shared screens](sharedUi/src/jvmSharedMain/kotlin/com/music/nova/ui/screens/) |
+| Full player | [NowPlayingScreen.kt](sharedUi/src/jvmSharedMain/kotlin/com/music/nova/ui/player/NowPlayingScreen.kt) |
+| Mini player | [MiniPlayer.kt](app/src/main/java/com/music/nova/ui/components/MiniPlayer.kt) |
+| Settings | [SettingsSheet.kt](app/src/main/java/com/music/nova/ui/screens/SettingsSheet.kt) |
+| Android text | [Default strings](app/src/main/res/values/strings.xml) and the sibling language directories |
+| Web interface | [Pages](web/app/src/pages/) and [player shell](web/app/src/shell/) |
+
+## Configuration and upgrades
+
+To update an existing installation in place, use the same app ID and signing key. Preferences migrate on first launch. AndroidX re-encrypts the credential stores under their new filenames. Compatibility readers accept older backups, cached audio metadata, lyric tags and scheduled sync jobs. Project credits are preserved.
+
+The default build has no default party, AI, presence, add-on verification, model or update endpoint. Only configure `NOVA_GITHUB_REPOSITORY` if you want repository-derived links. The default value of GitHub Actions’ `GITHUB_REPOSITORY` no longer selects a repository. Discord is disabled on Android and in the extension. Android retains the existing settings layout, with sign-in and presence inactive.
+
+Private use does not make streaming offline. Network features still communicate with their respective providers. No credentials, hosting, signing secrets or service accounts were added. Internet-hosted Listen Together, presence, add-on verification, and Last.fm depend on separate service configuration. Android AutoMix uses the original model download mechanism. The weights are included in the source under `app/src/main/assets/`, but the APK excludes them and needs a configured model URL for full beat analysis.
+
+The [original README](README-UPSTREAM.md) documents the upstream project and credits. Its release links refer to the original app. The [GPLv3 license](LICENSE), the [web AutoMix license](web/app/src/playback/automix/LICENSE) and the included third-party notices remain in this copy.
 
 ## Documentation
 - [`ADDITIONAL.md`](ADDITIONAL.md) — Index of docs and config examples

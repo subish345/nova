@@ -133,7 +133,7 @@
     <string name="widget_previous">上一首</string>
     <string name="widget_artwork">专辑封面</string>
     <string name="widget_nothing_played">尚未播放任何内容</string>
-    <string name="widget_open_nikomusic">打开 Nova</string>
+    <string name="widget_open_nova">打开 Nova</string>
     <string name="widget_preview_title">歌曲标题</string>
     <string name="widget_preview_artist">艺人</string>
     <string name="widget_pill_label">正在播放 4×1</string>
@@ -330,7 +330,7 @@
     <string name="downloads_finished">下载 · 已完成</string>
     <string name="downloading_progress">正在下载 · %1$d%%</string>
     <string name="starting">正在开始</string>
-    <string name="saved_to_nikomusic_folder">已保存到 Music/NikoMusic</string>
+    <string name="saved_to_nova_folder">已保存到 Music/Nova</string>
     <string name="nothing_downloading">当前没有下载任务</string>
     <string name="nothing_to_explore">目前没有可探索的内容</string>
     <string name="no_youtube_music_results">YouTube Music 没有搜索结果</string>
@@ -664,7 +664,7 @@
     </plurals>
     <string name="no_local_albums">这里还没有任何属于专辑或播放列表的内容。下载完整的专辑或播放列表后，它们会显示在这里。</string>
     <string name="play_your_replay">播放你的 Replay</string>
-    <string name="counted_on_device_with_nikomusic">由 Nova 在此设备上统计</string>
+    <string name="counted_on_device_with_nova">由 Nova 在此设备上统计</string>
     <string name="this_month">本月</string>
     <string name="this_year">今年</string>
     <string name="all_time">全部时间</string>
@@ -752,7 +752,7 @@
     <string name="listen_together_custom_server_dialog_message">此派对托管在外部服务器上：\n\n%1$s\n\n要切换派对服务器并加入派对 %2$s 吗？</string>
     <string name="listen_together_custom_server_switch_and_join">切换并加入</string>
     <string name="listen_together_official_server_dialog_title">切换到官方服务器？</string>
-    <string name="listen_together_official_server_dialog_message">此派对托管在 Niko Music 官方服务器上。\n\n要切换回官方服务器并加入派对 %1$s 吗？</string>
+    <string name="listen_together_official_server_dialog_message">此派对托管在 Nova 官方服务器上。\n\n要切换回官方服务器并加入派对 %1$s 吗？</string>
     <string name="listen_together_switch_failed_stayed_in_party">无法加入派对：%1$s。仍留在派对 %2$s 中。</string>
     <string name="listen_together_switch_failed">无法加入派对：%1$s。</string>
     <string name="listen_together_ping">%1$d ms</string>
@@ -1324,6 +1324,7 @@
     <string name="search_source_addons">插件</string>
     <string name="search_addons_none">未启用任何插件。请在“设置 → 音源”中添加。</string>
     <string name="app_icon">应用图标</string>
+    <string name="app_icon_themed_hint">启用主题图标后，支持此功能的启动器会用系统配色显示 Nova 的 N 标志。</string>
     <string name="app_icon_default">默认</string>
     <string name="show_queue_history">显示队列历史</string>
     <string name="show_queue_history_subtitle">在队列中“正在播放”上方显示最多 25 首已播放的歌曲</string>
@@ -1574,17 +1575,17 @@
     <string name="daily_discovery_loading">正在挑选今天的音乐…</string>
     <string name="daily_discovery_empty">播放或喜欢几首歌，让 AI 推荐更合你的口味。</string>
     <string name="daily_discovery_offline_cached">离线 · 正在显示已保存的每日发现</string>
-    <string name="daily_discovery_offline_empty">当前离线。重新联网即可加载今天的每日发现。</string>
+    <string name="daily_discovery_offline_empty">下载音乐或添加本地歌曲即可生成离线歌单。</string>
     <string name="daily_discovery_opt_in_title">解锁 AI 每日发现</string>
-    <string name="daily_discovery_opt_in_body">开启 AI 个性化，根据你的收藏、跳过的歌曲、心情以及 AutoMix 的速度和能量，每天发现新艺人。仅发送匿名口味摘要，不会发送你的 Google 账号或完整历史记录。</string>
+    <string name="daily_discovery_opt_in_body">Nova 根据播放记录、喜欢、跳过和保存的音乐，在此设备上生成每日歌单。你的偏好和反馈仅保存在本机。</string>
     <string name="daily_discovery_enable_ai">开启 AI 发现</string>
     <string name="daily_discovery_privacy_controls">隐私与 AI</string>
     <string name="daily_discovery_privacy_title">AI 个性化与隐私</string>
-    <string name="daily_discovery_privacy_subtitle">服务器透明选曲，由你掌控</string>
-    <string name="daily_discovery_privacy_body">启用后，Nova 仅向选曲服务器发送热门歌曲、偏好艺人、流派、心情、平均速度和能量以及推荐反馈的摘要。应用内不会保存 API 密钥。</string>
+    <string name="daily_discovery_privacy_subtitle">在此设备上个性化推荐</string>
+    <string name="daily_discovery_privacy_body">Nova 根据播放记录、喜欢、跳过和保存的音乐，在此设备上生成每日歌单。你的偏好和反馈仅保存在本机。</string>
     <string name="daily_discovery_privacy_never_sent">绝不发送 Google 登录令牌、电子邮箱、原始收听时间戳或个人标识符。</string>
     <string name="daily_discovery_ai_personalization">AI 每日发现</string>
-    <string name="daily_discovery_ai_personalization_subtitle">向 AI 选曲服务器发送匿名口味摘要</string>
+    <string name="daily_discovery_ai_personalization_subtitle">在此设备上个性化推荐</string>
     <string name="daily_discovery_show_on_home">隐藏每日发现</string>
     <string name="daily_discovery_show_on_home_subtitle">从首页移除每日发现</string>
     <string name="daily_discovery_clear_data">清除 AI 口味反馈和缓存</string>

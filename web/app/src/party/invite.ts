@@ -2,7 +2,7 @@ import { config } from '@/config';
 
 /**
  * Party invites (JamInviteLink.kt): `<origin>/invite/<CODE>`,
- * optionally `?server=<custom server>`, and `nikomusic://party/<CODE>`. On the
+ * optionally `?server=<custom server>`, and `nova://party/<CODE>`. On the
  * web the first is a route of this app (`/invite/:code`).
  */
 
@@ -39,7 +39,7 @@ export function parseInvite(value: string): { code: string; serverUrl: string | 
     return null;
   }
   const server = sanitizeServerUrl(url.searchParams.get('server'));
-  if (url.protocol === 'nikomusic:' && url.host.toLowerCase() === 'party') {
+  if (url.protocol === 'nova:' && url.host.toLowerCase() === 'party') {
     const code = cleanCode(url.pathname.replace(/^\/+|\/+$/g, '') || url.searchParams.get('code') || '');
     return code ? { code, serverUrl: server } : null;
   }
@@ -58,5 +58,5 @@ export function inviteUrl(
   const base = customServer?.trim().replace(/\/+$/, '');
   const cleanDefault = defaultOrigin.trim().replace(/\/+$/, '');
   const origin = base && base.toLowerCase() !== cleanDefault.toLowerCase() ? base : cleanDefault;
-  return origin ? `${origin}/invite/${normalizedCode}` : `nikomusic://party/${normalizedCode}`;
+  return origin ? `${origin}/invite/${normalizedCode}` : `nova://party/${normalizedCode}`;
 }

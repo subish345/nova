@@ -1,4 +1,4 @@
-import type { DiscordNowPlaying, DiscordPresenceOptions, DiscordState } from '@nikomusic/shared/bridge';
+import type { DiscordNowPlaying, DiscordPresenceOptions, DiscordState } from '@nova/shared/bridge';
 import { installDiscordFetchRule } from './rules';
 
 declare const __DISCORD_PRESENCE__: boolean;
@@ -27,14 +27,14 @@ declare const __PROJECT_URL__: string;
  *   timer in Chrome and Firefox; Chrome 116+ also counts socket traffic).
  */
 
-/** Niko Music's own Discord application (DiscordApplication.kt). */
-export const APPLICATION_ID = '1543679166967193620';
+/** Nova's own Discord application (DiscordApplication.kt). */
+export const APPLICATION_ID = '';
 const GATEWAY = 'wss://gateway.discord.gg/?v=9&encoding=json';
 const API = 'https://discord.com/api/v9';
 const PROJECT_URL = typeof __PROJECT_URL__ !== 'undefined' ? __PROJECT_URL__ : '';
 const DEFAULT_BUTTON_1 = 'Listen on YouTube Music';
-const DEFAULT_BUTTON_2 = 'Visit Niko Music';
-const APP_NAME = 'Niko Music';
+const DEFAULT_BUTTON_2 = 'Visit Nova';
+const APP_NAME = 'Nova';
 
 const INITIAL_RECONNECT_MS = 1_000;
 const MAX_RECONNECT_MS = 60_000;
@@ -202,7 +202,7 @@ export class Gateway {
       try {
         this.onMessage(JSON.parse(String(event.data)) as Payload);
       } catch (error) {
-        console.warn('NikoMusic: Discord gateway payload', error);
+        console.warn('Nova: Discord gateway payload', error);
       }
     };
     socket.onclose = (event) => {
@@ -247,7 +247,7 @@ export class Gateway {
   }
 
   private drop(why: string): void {
-    console.info(`NikoMusic: Discord gateway dropped (${why})`);
+    console.info(`Nova: Discord gateway dropped (${why})`);
     this.ready = false;
     this.socket?.close();
   }
@@ -448,7 +448,7 @@ let gatewayProblem: string | null = null;
 let idleTimer: ReturnType<typeof setTimeout> | undefined;
 let listener: ((state: DiscordState) => void) | null = null;
 
-export const AVAILABLE = typeof __DISCORD_PRESENCE__ !== 'undefined' && __DISCORD_PRESENCE__;
+export const AVAILABLE = Boolean(APPLICATION_ID) && typeof __DISCORD_PRESENCE__ !== 'undefined' && __DISCORD_PRESENCE__;
 
 /** The background broadcasts every change to the open pages. */
 export function onDiscordState(callback: (state: DiscordState) => void): void {
@@ -509,13 +509,14 @@ export async function setPresence(track: DiscordNowPlaying | null, options: Disc
   await ensureGateway(held.token).sendActivity(presence);
 }
 
-/** Every NikoMusic page has gone: nobody is playing, so the card comes down with the socket. */
+/** Every Nova page has gone: nobody is playing, so the card comes down with the socket. */
 export function allPagesClosed(): void {
   gateway?.clearActivity();
   idleTimer = setTimeout(closeGateway, 2_000);
 }
 
 export async function setEnabled(on: boolean): Promise<DiscordState> {
+  if (!AVAILABLE) return discordState();
   await browser.storage.local.set({ [ENABLED_KEY]: on });
   if (!on) closeGateway();
   await announce();
@@ -565,6 +566,7 @@ function readToken(): string {
  * minutes, which covers signing in from scratch in that tab.
  */
 export async function connectFromTab(onProgress: (message: string) => void): Promise<DiscordState> {
+  if (!AVAILABLE) return discordState();
   let [tab] = await browser.tabs.query({ url: 'https://discord.com/*' });
   let opened = false;
   if (!tab?.id) {

@@ -54,7 +54,7 @@ function BrandCorner() {
 }
 
 /**
- * Custom single-stroke geometric line-art artwork for Niko's 10 core moods.
+ * Custom single-stroke geometric line-art artwork for Nova's 10 core moods.
  * Original vector motifs styled cleanly on bold vibrant square plates.
  */
 export function MoodVectorArt({ moodId }: { moodId: MoodId }) {
@@ -84,7 +84,7 @@ export function MoodVectorArt({ moodId }: { moodId: MoodId }) {
   );
 }
 
-/** Reusable SVG glyph path set for Niko's 10 custom mood icons. */
+/** Reusable SVG glyph path set for Nova's 10 custom mood icons. */
 export function MoodGlyphSvg({
   moodId,
   className,

@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"testing"
 
-	"nikomusic/backend/codes"
-	"nikomusic/backend/config"
+	"nova/backend/codes"
+	"nova/backend/config"
 )
 
 func TestCodeNormalisation(t *testing.T) {

@@ -7,15 +7,15 @@
 #LISTEN_TOGETHER_SERVER=
 
 # Optional HTTPS web origin for Listen Together share links & App Links verification
-# Defaults to LISTEN_TOGETHER_SERVER if it uses https://, otherwise links use nikomusic://party/...
+# Defaults to LISTEN_TOGETHER_SERVER if it uses https://, otherwise links use nova://party/...
 #JAM_INVITE_ORIGIN=
 #JAM_INVITE_HOST=
 
 # Optional GitHub repository ("owner/repo") used to populate PROJECT_URL,
 # RELEASES_API_URL (in-app update checks), and AUTOMIX_MODELS_BASE_URL.
-#GITHUB_REPOSITORY=
+#NOVA_GITHUB_REPOSITORY=
 
-# Optional individual overrides (when not deriving from GITHUB_REPOSITORY)
+# Optional individual overrides (when not deriving from NOVA_GITHUB_REPOSITORY)
 #PROJECT_URL=
 #RELEASES_API_URL=
 #AUTOMIX_MODELS_BASE_URL=

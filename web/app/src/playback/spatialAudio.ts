@@ -1,5 +1,5 @@
 /**
- * Web Audio binaural Spatial Audio / stereo widener processor matching Niko Music's
+ * Web Audio binaural Spatial Audio / stereo widener processor matching Nova's
  * Android SpatialAudioProcessor (mid/side width expansion + 11ms low-passed acoustic crossfeed)
  * with clickless smooth wet/dry bypass switching.
  */

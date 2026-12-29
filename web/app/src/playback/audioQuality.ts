@@ -1,6 +1,6 @@
 /**
  * Streaming audio quality ceilings (Low up to Hi-Res Lossless) and Dolby Atmos preference
- * for Niko Music Web. Mirrors Android's AudioQuality rungs cleanly while honoring browser MSE
+ * for Nova Web. Mirrors Android's AudioQuality rungs cleanly while honoring browser MSE
  * codec support honestly.
  */
 

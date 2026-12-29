@@ -15,7 +15,7 @@ Universitat Pompeu Fabra) and **idb** (ISC, Jake Archibald).
 `analysis/energy.ts`, `analysis/camelot.ts`, `analysis/testtones.ts`,
 `analysis/essentia.d.ts`, `engine/timeline.ts`, `engine/eq.ts` and
 `engine/selector.ts` are AutoMix's files with only this attribution header
-added (plus `!` where NikoMusic's `noUncheckedIndexedAccess` needs one).
+added (plus `!` where Nova's `noUncheckedIndexedAccess` needs one).
 `engine/transition-scheduler.ts` changes only how it reaches the AudioContext.
 
 ## What changed in the analysis, and why
@@ -50,7 +50,7 @@ almost never usable, so nearly every mix took its plain-crossfade fallback:
 ## What is adapted to the player, and why
 
 AutoMix plays whole decoded files through `signalsmith-stretch` worklets.
-NikoMusic streams YouTube through Shaka into two `<audio>` decks, which the
+Nova streams YouTube through Shaka into two `<audio>` decks, which the
 lyrics, video, Listen Together and Media Session code all read. So:
 
 - `engine/deck.ts` keeps AutoMix's Deck interface (Timeline mirror,
@@ -62,7 +62,7 @@ lyrics, video, Listen Together and Media Session code all read. So:
 - `analysis/analyzer.ts` downloads the track's own audio from YouTube
   (`fetchAudio.ts`, the direct URL Shaka plays) instead of reading a local
   file.
-- `engine/autodj.ts` follows NikoMusic's queue for the next track and hands
+- `engine/autodj.ts` follows Nova's queue for the next track and hands
   over at the blend's midpoint, as the phone does. Only the playing and the
   next song are analysed; until both are, nothing is planned or drawn, and
   if they aren't ready in time the song plays to its end and crossfades
@@ -81,7 +81,7 @@ lyrics, video, Listen Together and Media Session code all read. So:
   MIT weights); the phone's `beat_this_int8.onnx` finds no beats.
 - `db.ts` caches analyses in IndexedDB by YouTube video id.
 
-## The loop mix (NikoMusic)
+## The loop mix (Nova)
 
 `engine/loopDeck.ts` is AutoMix's signalsmith-stretch deck again, playing a
 decoded region of a song, and `engine/loopMix.ts` plans and schedules a DJ

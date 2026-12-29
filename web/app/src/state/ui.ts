@@ -18,7 +18,7 @@ interface UiState {
   dismissInstallBanner: () => void;
 }
 
-const BANNER_KEY = 'nikomusic:install-banner-dismissed';
+const BANNER_KEY = 'nova:install-banner-dismissed';
 
 export const useUi = create<UiState>()((set) => ({
   sidePanel: null,
@@ -35,5 +35,5 @@ export const useUi = create<UiState>()((set) => ({
   },
 }));
 
-// For browser-driven tests, next to __nikoMusicPlayer.
-if (import.meta.env.DEV) Object.assign(window, { __nikoMusicUi: useUi });
+// For browser-driven tests, next to __novaMusicPlayer.
+if (import.meta.env.DEV) Object.assign(window, { __novaMusicUi: useUi });

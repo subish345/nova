@@ -34,7 +34,7 @@ interface VideoState {
   activeHeight: number | null;
 }
 
-const QUALITY_KEY = 'nikomusic:video-quality';
+const QUALITY_KEY = 'nova:video-quality';
 
 function storedQuality(): VideoQuality {
   try {
@@ -140,8 +140,8 @@ export function getVideoElement(): HTMLVideoElement {
     element.playsInline = true;
     element.disablePictureInPicture = true;
     element.setAttribute('aria-hidden', 'true');
-    // For browser-driven tests, next to __nikoMusicAudio.
-    if (import.meta.env.DEV) Object.assign(window, { __nikoMusicVideo: element });
+    // For browser-driven tests, next to __novaMusicAudio.
+    if (import.meta.env.DEV) Object.assign(window, { __novaMusicVideo: element });
   }
   return element;
 }

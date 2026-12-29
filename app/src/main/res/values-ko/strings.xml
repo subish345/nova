@@ -183,7 +183,7 @@
     <string name="widget_previous">이전</string>
     <string name="widget_artwork">앨범 아트</string>
     <string name="widget_nothing_played">아직 재생 안 함</string>
-    <string name="widget_open_nikomusic">Nova 열기</string>
+    <string name="widget_open_nova">Nova 열기</string>
     <string name="widget_preview_title">곡 제목</string>
     <string name="widget_preview_artist">아티스트</string>
     <string name="widget_pill_label">지금 재생 4×1</string>
@@ -327,6 +327,7 @@
     <string name="show_nerd_stats">전문가 통계 표시</string>
     <string name="show_nerd_stats_subtitle">플레이어에 코덱, 비트레이트, 샘플 레이트 표시</string>
     <string name="app_icon">앱 아이콘</string>
+    <string name="app_icon_themed_hint">테마 아이콘을 켜면 이 기능을 지원하는 런처에서 Nova의 N이 시스템 색상으로 표시됩니다.</string>
     <string name="app_icon_default">기본값</string>
     <string name="app_icon_liquid_glass" translatable="false">Liquid Glass</string>
     <string name="app_icon_liquid_glass_dark" translatable="false">Liquid Glass Dark</string>
@@ -527,7 +528,7 @@
     <string name="start_radio">라디오 시작</string>
     <string name="shared_link">공유 링크</string>
     <string name="radio_started">%1$s 라디오 시작함</string>
-    <string name="saved_to_nikomusic_folder">Music/NikoMusic에 저장 완료</string>
+    <string name="saved_to_nova_folder">Music/Nova에 저장 완료</string>
     <string name="nothing_downloading">다운로드 중인 항목 없음</string>
     <string name="nothing_to_explore">지금은 탐색할 항목 없음</string>
     <string name="no_youtube_music_results">YouTube Music 내 결과 없음</string>
@@ -907,7 +908,7 @@
     </plurals>
     <string name="no_local_albums">여기에 앨범이나 재생목록으로 표시할 항목이 없습니다. 앨범이나 재생목록 전체를 다운로드하면 여기에 나타납니다.</string>
     <string name="play_your_replay">내 리플레이 재생</string>
-    <string name="counted_on_device_with_nikomusic">Nova가 이 기기에서 집계</string>
+    <string name="counted_on_device_with_nova">Nova가 이 기기에서 집계</string>
     <string name="this_month">이번 달</string>
     <string name="replay_this_week">이번 주</string>
     <string name="this_year">올해</string>
@@ -1013,7 +1014,7 @@
     <string name="listen_together_custom_server_dialog_message">이 파티는 외부 서버에서 호스팅합니다.\n\n%1$s\n\n파티 서버를 전환하고 %2$s 파티에 참여하시겠습니까?</string>
     <string name="listen_together_custom_server_switch_and_join">전환 및 참여</string>
     <string name="listen_together_official_server_dialog_title">공식 서버로 전환하시겠습니까?</string>
-    <string name="listen_together_official_server_dialog_message">이 파티는 공식 Niko Music 서버에서 호스팅합니다.\n\n공식 서버로 되돌아가고 %1$s 파티에 참여하시겠습니까?</string>
+    <string name="listen_together_official_server_dialog_message">이 파티는 공식 Nova 서버에서 호스팅합니다.\n\n공식 서버로 되돌아가고 %1$s 파티에 참여하시겠습니까?</string>
     <string name="listen_together_switch_failed_stayed_in_party">파티 참여 불가: %1$s. 파티 %2$s에 남습니다.</string>
     <string name="listen_together_switch_failed">파티 참여 불가: %1$s.</string>
     <string name="listen_together_ping">%1$d ms</string>
@@ -1446,17 +1447,17 @@
     <string name="daily_discovery_loading">오늘의 추천곡을 고르는 중…</string>
     <string name="daily_discovery_empty">몇 곡을 듣거나 좋아요를 누르면 AI 추천이 더 정확해져요.</string>
     <string name="daily_discovery_offline_cached">오프라인 · 저장된 오늘의 발견 표시 중</string>
-    <string name="daily_discovery_offline_empty">오프라인이에요. 다시 연결해 오늘의 발견을 불러오세요.</string>
+    <string name="daily_discovery_offline_empty">오프라인 믹스를 위해 음악을 다운로드하거나 기기의 곡을 추가하세요.</string>
     <string name="daily_discovery_opt_in_title">AI 오늘의 발견 사용</string>
-    <string name="daily_discovery_opt_in_body">AI 맞춤 설정을 켜면 좋아요, 건너뛴 곡, 기분, AutoMix의 템포와 에너지에 따라 매일 새로운 아티스트를 추천해요. 익명 취향 요약만 전송하며 Google 계정이나 전체 기록은 보내지 않아요.</string>
+    <string name="daily_discovery_opt_in_body">Nova는 감상 기록, 좋아요, 건너뛴 곡과 저장된 음악으로 이 기기에서 매일 믹스를 만듭니다. 취향 정보와 피드백은 기기에만 저장됩니다.</string>
     <string name="daily_discovery_enable_ai">AI 추천 켜기</string>
     <string name="daily_discovery_privacy_controls">개인정보와 AI</string>
     <string name="daily_discovery_privacy_title">AI 맞춤 설정 및 개인정보</string>
-    <string name="daily_discovery_privacy_subtitle">사용자가 관리하는 투명한 서버 추천</string>
-    <string name="daily_discovery_privacy_body">활성화하면 Nova은 자주 듣는 곡, 선호 아티스트, 장르, 기분, 평균 템포와 에너지, 추천 평가의 요약만 서버로 보내요. 앱에 API 키를 저장하지 않아요.</string>
+    <string name="daily_discovery_privacy_subtitle">이 기기에서 맞춤 추천</string>
+    <string name="daily_discovery_privacy_body">Nova는 감상 기록, 좋아요, 건너뛴 곡과 저장된 음악으로 이 기기에서 매일 믹스를 만듭니다. 취향 정보와 피드백은 기기에만 저장됩니다.</string>
     <string name="daily_discovery_privacy_never_sent">Google 로그인 토큰, 이메일 주소, 정확한 감상 시각, 개인 식별자는 보내지 않아요.</string>
     <string name="daily_discovery_ai_personalization">AI 기반 오늘의 발견</string>
-    <string name="daily_discovery_ai_personalization_subtitle">익명화된 취향 요약을 AI 추천 서버로 보내기</string>
+    <string name="daily_discovery_ai_personalization_subtitle">이 기기에서 맞춤 추천</string>
     <string name="daily_discovery_show_on_home">오늘의 발견 숨기기</string>
     <string name="daily_discovery_show_on_home_subtitle">홈에서 오늘의 발견 섹션 숨기기</string>
     <string name="daily_discovery_clear_data">AI 취향 평가 및 캐시 지우기</string>

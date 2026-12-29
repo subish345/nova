@@ -561,7 +561,7 @@ function mulberry32(seed: number): () => number {
 }
 
 const FAN_REUPLOAD_NOISE =
-  /\b(?:7clouds|shadow\s*music|koala\s*kontrol|taz\s*network|vibe\s*music|syrebralvibes|uniq\s*vibes|aura\s*melodic|chill\s*only|cloudkid|xefox|nightblue|wave\s*music|latin\s*hype|rap\s*city|trap\s*nation|bass\s*nation|lyrics?\s*hub|lyric(?:s|al)?\s*video|lyrics\s+video|fan\s*made|sped\s*up|slowed(?:\s*\+\s*reverb)?|nightcore|8d\s*audio)\b/i;
+  /\b(?:7clouds|shadow\s*music|koala\s*kontrol|taz\s*network|vibe\s*music|syrebralvibes|uniq\s*vibes|aura\s*melodic|chill\s*only|cloudkid|xefox|nightblue|wave\s*music|latin\s*hype|rap\s*city|trap\s*nation|bass\s*nation|lyrics?\s*hub|lyric(?:s|al)?\s*video|lyrics\s+video|(?:official\s+)?lyrics(?=\s*[\])]|\s*$)|fan\s*made|sped\s*up|slowed(?:\s*\+\s*reverb)?|nightcore|8d\s*audio)\b/i;
 
 export function isFanReuploadTrack(title: string, artist: string): boolean {
   return FAN_REUPLOAD_NOISE.test(artist) || FAN_REUPLOAD_NOISE.test(title);
@@ -571,7 +571,7 @@ const languageLabels = /\b(english|spanish|french|german|italian|portuguese|hind
 const genreLabels = /\b(k-pop|j-pop|hip[ -]hop|pop|rock|jazz|metal|rap|country|classical|reggae|edm|folk|soul|blues|afrobeats|reggaeton|r&b)\b/gi;
 
 function labels(text: string, pattern: RegExp): Set<string> {
-  return new Set((text.toLowerCase().match(pattern) ?? []).map(tag => tag.replace('hip hop', 'hip-hop')));
+  return new Set((text.toLowerCase().replace(/\bbollywood\b/g, 'hindi').match(pattern) ?? []).map(tag => tag.replace('hip hop', 'hip-hop')));
 }
 
 function trackLabels(context: string, title: string, pattern: RegExp) {
@@ -610,8 +610,16 @@ function listeningPreferences(profile: TasteProfileData, pattern: RegExp, now: n
 export function moodSourceLanguages(profile: TasteProfileData, now: number): string {
   const weights = listeningPreferences(profile, languageLabels, now);
   const strongest = Math.max(0, ...weights.values());
-  return [...weights].filter(([, weight]) => weight >= Math.min(2, strongest * 0.3))
+  if (!strongest) return 'english';
+  return [...weights].filter(([, weight]) => weight >= strongest * 0.5)
     .sort((a, b) => b[1] - a[1]).map(([tag]) => tag).join(',');
+}
+
+export function matchesMoodLanguage(title: string, context: string, languages: string[], requireLabel: boolean): boolean {
+  const tags = trackLabels(context, title, languageLabels);
+  if (tags.size) return [...tags].every(tag => languages.includes(tag));
+  if (languages.length === 1 && languages[0] === 'english' && /[\u0900-\u097f]/u.test(title)) return false;
+  return !requireLabel;
 }
 
 // One incidental play should not open a strongly established language mix to a new catalogue.
@@ -760,18 +768,12 @@ export function rankTracks(
   const deduped = new Map<string, ScoredCandidate>();
   for (const c of candidates) {
     if (!c.track.videoId || !c.track.title || c.track.unavailable) continue;
+    if (c.track.catalogueSong === false) continue;
+    if (c.track.catalogueSong !== true && !c.track.album?.id) continue;
     if (isFanReuploadTrack(c.track.title, artistLine(c.track))) continue;
     const key = trackRecordingKey(c.track);
     if (!deduped.has(key)) deduped.set(key, c);
   }
-  if (!deduped.size) {
-    for (const c of candidates) {
-      if (!c.track.videoId || !c.track.title || c.track.unavailable) continue;
-      const key = trackRecordingKey(c.track);
-      if (!deduped.has(key)) deduped.set(key, c);
-    }
-  }
-
   const threeHoursMs = 3 * 3_600_000;
   const twentyFourHoursMs = 24 * 3_600_000;
 

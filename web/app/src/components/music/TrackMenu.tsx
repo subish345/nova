@@ -191,7 +191,7 @@ const activeDownloads = new Map<string, Promise<void>>();
 async function saveOffline(track: Track) {
   await navigator.serviceWorker.register('/offline-worker.js');
   await navigator.serviceWorker.ready;
-  const cache = await caches.open('niko-offline-audio-v1');
+  const cache = await caches.open('nova-offline-audio-v1');
   const key = '/offline/audio/' + encodeURIComponent(track.videoId);
   if (await cache.match(key)) return;
   const { fetchTrackAudio } = await import('@/playback/automix/fetchAudio');
@@ -199,7 +199,7 @@ async function saveOffline(track: Track) {
   const name = [track.title, track.artists.map(artist => artist.name).join(', ')].filter(Boolean).join(' — ');
   await cache.put(key, new Response(bytes, { headers: {
     'Content-Type': new Uint8Array(bytes)[0] === 0x1a ? 'audio/webm' : 'audio/mp4',
-    'X-Niko-Track': encodeURIComponent(name),
+    'X-Nova-Track': encodeURIComponent(name),
   } }));
 }
 

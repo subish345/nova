@@ -1,7 +1,7 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { BrowsePage, MusicItem, Shelf, Track } from './types';
 import type { TrackAnalysis } from '../../playback/automix/analysis/types';
-import { buildFeedbackSignals, detectScripts, summarizeTasteForAI } from './aiRecommender';
+import { buildFeedbackSignals, detectScripts, summarizeTasteForAI, setDiscoveryCatalog, warmBackgroundTasteAI } from './aiRecommender';
 import {
   ALL_MOODS,
   CORE_MOODS,
@@ -11,6 +11,8 @@ import {
   featuredMoodForHour,
   isContradictoryForMood,
   moodById,
+  matchesMoodLanguage,
+  moodSourceLanguages,
   rankTracks,
   selectMoodPlaylists,
 } from './recommendations';
@@ -26,6 +28,7 @@ import {
 function track(videoId: string, title = `Track ${videoId}`, artist = `Artist ${videoId}`, album: string | null = null): Track {
   return {
     videoId,
+    catalogueSong: true,
     title,
     artists: artist.split(/,\s*/).map((name) => ({ name, id: null })),
     album: album ? { name: album, id: null } : null,
@@ -55,6 +58,22 @@ function shelfItem(id: string, kind: MusicItem['kind'], title = id, subtitle = '
 describe('Mood Discovery & Recommendation Engine (Web)', () => {
   beforeEach(() => {
     resetTasteProfile();
+  });
+
+  it('ranks the local Discovery snapshot without HTTP requests', async () => {
+    recordTrackPlay({videoId: 'known', title: 'Known', artist: 'Artist', playedSec: 180, durationSec: 200});
+    const request = vi.fn(() => { throw new Error('unexpected network request'); });
+    vi.stubGlobal('fetch', request);
+    try {
+      setDiscoveryCatalog([track('first'), track('second')]);
+      const picks = await warmBackgroundTasteAI(getTasteProfile());
+      expect(request).not.toHaveBeenCalled();
+      expect(picks.length).toBeGreaterThan(0);
+      expect(picks.every(t => ['first', 'second'].includes(t.videoId))).toBe(true);
+    } finally {
+      setDiscoveryCatalog([]);
+      vi.unstubAllGlobals();
+    }
   });
 
   it('defines all 10 required mood categories with rules', () => {
@@ -155,6 +174,23 @@ describe('Mood Discovery & Recommendation Engine (Web)', () => {
       { mode: 'discovery', nowMs: now, seed: 7 },
     );
     expect(discovery.map((t) => t.videoId)).toEqual(['unheard']);
+  });
+
+  it('requires catalogue evidence and excludes video cuts from mixes', () => {
+    const candidates = [
+      { track: { ...track('video'), catalogueSong: false, album: { id: 'album', name: 'Album' } } },
+      { track: { ...track('unknown'), catalogueSong: undefined } },
+      { track: track('catalogue') },
+    ];
+    expect(rankTracks(candidates, getTasteProfile(), { mode: 'supermix' }).map(t => t.videoId)).toEqual(['catalogue']);
+  });
+
+  it('keeps a mix empty when every candidate is a lyric upload', () => {
+    const candidates = [
+      { track: track('one', 'Song (Official Lyrics)', 'Original Artist') },
+      { track: track('two', 'Song', '7clouds') },
+    ];
+    expect(rankTracks(candidates, getTasteProfile(), { mode: 'supermix' })).toEqual([]);
   });
 
   it('de-duplicates audio and official video versions and differentiates home shelves', () => {
@@ -394,4 +430,13 @@ it('follows the current radio language even when a playlist label conflicts', ()
   const conflicting = { ...track('ta', 'ஒரு பாடல்', 'Artist B'), album: { name: 'English Pop', id: 'al' } };
   const english = track('en', 'Next (English)', 'Artist C');
   expect(enhanceAutoplayTracks([seed], [conflicting, english], getTasteProfile()).map(t => t.videoId)).toEqual(['en']);
+});
+
+it('keeps English Love out of regional and unlabelled playlists when song history lacks tags', () => {
+  const languages = moodSourceLanguages({ ...getTasteProfile(), tracks: {} }, Date.now()).split(',');
+  expect(languages).toEqual(['english']);
+  expect(matchesMoodLanguage('English Love Songs', 'English Pop', languages, true)).toBe(true);
+  expect(matchesMoodLanguage('Romantic Bollywood', 'Romantic Bollywood', languages, true)).toBe(false);
+  expect(matchesMoodLanguage('Love Hits', 'Regional charts', languages, true)).toBe(false);
+  expect(matchesMoodLanguage('प्यार', '', languages, false)).toBe(false);
 });

@@ -133,7 +133,7 @@
     <string name="widget_previous">前へ</string>
     <string name="widget_artwork">アルバムアート</string>
     <string name="widget_nothing_played">まだ何も再生されていません</string>
-    <string name="widget_open_nikomusic">Novaを開く</string>
+    <string name="widget_open_nova">Novaを開く</string>
     <string name="widget_preview_title">曲名</string>
     <string name="widget_preview_artist">アーティスト</string>
     <string name="widget_pill_label">再生中 4×1</string>
@@ -330,7 +330,7 @@
     <string name="downloads_finished">ダウンロード · 完了</string>
     <string name="downloading_progress">ダウンロード中 · %1$d%%</string>
     <string name="starting">開始しています</string>
-    <string name="saved_to_nikomusic_folder">Music/NikoMusicに保存済み</string>
+    <string name="saved_to_nova_folder">Music/Novaに保存済み</string>
     <string name="nothing_downloading">ダウンロード中の項目はありません</string>
     <string name="nothing_to_explore">現在探索できるものはありません</string>
     <string name="no_youtube_music_results">YouTube Musicからの結果はありません</string>
@@ -664,7 +664,7 @@
     </plurals>
     <string name="no_local_albums">ここにはまだアルバムやプレイリストに属するものがありません。完全なアルバムやプレイリストをダウンロードするとここに表示されます。</string>
     <string name="play_your_replay">あなたのReplayを再生</string>
-    <string name="counted_on_device_with_nikomusic">Novaでこのデバイス内で集計</string>
+    <string name="counted_on_device_with_nova">Novaでこのデバイス内で集計</string>
     <string name="this_month">今月</string>
     <string name="this_year">今年</string>
     <string name="all_time">すべての期間</string>
@@ -752,7 +752,7 @@
     <string name="listen_together_custom_server_dialog_message">このパーティーは外部サーバーでホストされています:\n\n%1$s\n\nパーティーサーバーを切り替えて、パーティー %2$s に参加しますか？</string>
     <string name="listen_together_custom_server_switch_and_join">切り替えて参加</string>
     <string name="listen_together_official_server_dialog_title">公式サーバーに切り替えますか？</string>
-    <string name="listen_together_official_server_dialog_message">このパーティーはNiko Music公式サーバーでホストされています。\n\n公式サーバーに戻して、パーティー %1$s に参加しますか？</string>
+    <string name="listen_together_official_server_dialog_message">このパーティーはNova公式サーバーでホストされています。\n\n公式サーバーに戻して、パーティー %1$s に参加しますか？</string>
     <string name="listen_together_switch_failed_stayed_in_party">パーティーに参加できませんでした: %1$s。パーティー %2$s に残ります。</string>
     <string name="listen_together_switch_failed">パーティーに参加できませんでした: %1$s。</string>
     <string name="listen_together_ping">%1$d ms</string>
@@ -1331,6 +1331,7 @@
     <string name="search_source_addons">アドオン</string>
     <string name="search_addons_none">有効なアドオンがありません。設定 → ソースで追加してください。</string>
     <string name="app_icon">アプリアイコン</string>
+    <string name="app_icon_themed_hint">テーマアイコンを有効にすると、対応ランチャーでは Nova の N がシステムの色で表示されます。</string>
     <string name="app_icon_default">デフォルト</string>
     <string name="show_queue_history">キューの履歴を表示</string>
     <string name="show_queue_history_subtitle">キューの「再生中」の上に、再生済みの曲を最大25曲表示します</string>
@@ -1575,17 +1576,17 @@
     <string name="daily_discovery_loading">今日のおすすめを選んでいます…</string>
     <string name="daily_discovery_empty">曲をいくつか再生するか、お気に入りに追加すると AI のおすすめが向上します。</string>
     <string name="daily_discovery_offline_cached">オフライン · 保存済みのおすすめを表示中</string>
-    <string name="daily_discovery_offline_empty">オフラインです。再接続して今日のおすすめを読み込んでください。</string>
+    <string name="daily_discovery_offline_empty">オフラインミックス用に曲をダウンロードするか、端末の曲を追加してください。</string>
     <string name="daily_discovery_opt_in_title">AI で今日の発見を楽しむ</string>
-    <string name="daily_discovery_opt_in_body">AI のパーソナライズを有効にすると、お気に入り、スキップ、気分、AutoMix のテンポやエネルギーに基づいて毎日新しいアーティストを紹介します。送信されるのは匿名の好みの要約だけで、Google アカウントや再生履歴全体は送信されません。</string>
+    <string name="daily_discovery_opt_in_body">Nova は再生履歴、お気に入り、スキップ、保存した音楽から、この端末で毎日のミックスを作成します。好みの情報やフィードバックは端末内に保存されます。</string>
     <string name="daily_discovery_enable_ai">AI によるおすすめを有効化</string>
     <string name="daily_discovery_privacy_controls">プライバシーと AI</string>
     <string name="daily_discovery_privacy_title">AI のパーソナライズとプライバシー</string>
-    <string name="daily_discovery_privacy_subtitle">自分で管理できる透明なサーバー選曲</string>
-    <string name="daily_discovery_privacy_body">有効にすると、Nova はよく聴く曲、好きなアーティスト、ジャンル、気分、平均テンポとエネルギー、おすすめへの評価の要約のみを選曲サーバーに送信します。API キーはアプリに保存しません。</string>
+    <string name="daily_discovery_privacy_subtitle">この端末でパーソナライズ</string>
+    <string name="daily_discovery_privacy_body">Nova は再生履歴、お気に入り、スキップ、保存した音楽から、この端末で毎日のミックスを作成します。好みの情報やフィードバックは端末内に保存されます。</string>
     <string name="daily_discovery_privacy_never_sent">Google のログイントークン、メールアドレス、正確な再生日時、個人識別子は送信しません。</string>
     <string name="daily_discovery_ai_personalization">AI による今日の発見</string>
-    <string name="daily_discovery_ai_personalization_subtitle">匿名化した好みの要約を選曲 AI に送信</string>
+    <string name="daily_discovery_ai_personalization_subtitle">この端末でパーソナライズ</string>
     <string name="daily_discovery_show_on_home">今日の発見を非表示</string>
     <string name="daily_discovery_show_on_home_subtitle">ホームから今日の発見を削除</string>
     <string name="daily_discovery_clear_data">AI の評価履歴とキャッシュを消去</string>

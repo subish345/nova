@@ -82,7 +82,7 @@ function attachDownloadsMiddleware(middlewares: Connect.Server, downloadsDir: st
 function downloadsGuardPlugin(): Plugin {
   const appRoot = fileURLToPath(new URL('.', import.meta.url));
   return {
-    name: 'nikomusic-downloads-guard',
+    name: 'nova-downloads-guard',
     configureServer(server) {
       attachDownloadsMiddleware(server.middlewares, resolve(appRoot, 'public/downloads'));
     },

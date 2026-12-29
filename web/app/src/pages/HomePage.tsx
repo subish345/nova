@@ -15,6 +15,7 @@ import {
   getCachedRecommendedIdSet,
   getCachedTasteDiscoveries,
   subscribeAiDiscovery,
+  setDiscoveryCatalog,
   warmBackgroundTasteAI,
 } from '@/data/music/aiRecommender';
 import { rankTracks } from '@/data/music/recommendations';
@@ -50,9 +51,16 @@ export default function HomePage() {
   const sentinel = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const tracks = home.data?.pages.flatMap(page => page.data.flatMap(shelf =>
+      shelf.items.filter(item => item.kind === 'song').map(item => ({
+        videoId: item.id, title: item.title, artists: item.artists, album: item.album,
+        durationSec: item.durationSec, explicit: item.explicit, thumbnail: item.thumbnail,
+        index: null, plays: null, catalogueSong: true,
+      })))) ?? [];
+    setDiscoveryCatalog([...tracks, ...recent]);
     if (!recent.length && !Object.keys(profile.tracks).length && !profile.likedIds.length) return;
     void warmBackgroundTasteAI(profile, 'discovery');
-  }, [recent.length, profile.likedIds.length, Object.keys(profile.tracks).length]);
+  }, [home.data, recent.length, profile.likedIds.length, Object.keys(profile.tracks).length]);
 
   // Loads the next shelves before the bottom comes into view; after a failed
   // page it waits for Try Again rather than retrying on every scroll.

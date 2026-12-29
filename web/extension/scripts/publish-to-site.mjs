@@ -1,8 +1,8 @@
 // Zips the built extension for the site's Extension page and writes the
 // manifest the page checks for updates:
 //
-//   web/app/public/downloads/nikomusic-extension-chrome.zip
-//   web/app/public/downloads/nikomusic-extension-firefox.zip
+//   web/app/public/downloads/nova-extension-chrome.zip
+//   web/app/public/downloads/nova-extension-firefox.zip
 //   web/app/public/downloads/extension.json    { version, builtAt, files }
 //
 // Each zip places manifest.json directly at the archive root so Chrome and
@@ -19,7 +19,7 @@ const output = fileURLToPath(new URL('../.output/', import.meta.url));
 const target = fileURLToPath(new URL('../../app/public/downloads/', import.meta.url));
 mkdirSync(target, { recursive: true });
 // Remove any previous chrome/firefox zips (including legacy version-named files).
-for (const name of readdirSync(target)) if (/^nikomusic-extension-.*\.zip$/.test(name)) rmSync(join(target, name));
+for (const name of readdirSync(target)) if (/^nova-extension-.*\.zip$/.test(name)) rmSync(join(target, name));
 
 function filesUnder(dir) {
   return readdirSync(dir).flatMap((name) => {
@@ -51,7 +51,7 @@ for (const [browser, folder] of Object.entries(builds)) {
   if (!('manifest.json' in entries)) {
     throw new Error(`Expected manifest.json at root of ${browser} archive`);
   }
-  const name = `nikomusic-extension-${browser}.zip`;
+  const name = `nova-extension-${browser}.zip`;
   writeFileSync(join(target, name), zipSync(entries, { level: 9 }));
   files[browser] = name;
   console.log(`${folder} -> app/public/downloads/${name} (v${version}, ${Object.keys(entries).length} files)`);

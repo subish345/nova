@@ -16,9 +16,9 @@
 # --disable-everything it carries no filters.
 #
 # Run from any bash with GNU make, e.g. MSYS2 on Windows:
-#   D:/msys64/usr/bin/bash.exe -lc "/d/AndroidPorjects/NikoMusic/native/ffmpeg/build.sh"
+#   D:/msys64/usr/bin/bash.exe -lc "/d/AndroidPorjects/Nova/native/ffmpeg/build.sh"
 # Needs: git, make, a host C compiler (HOST_CC, default gcc — configure only
-# probes it), and an Android NDK (ANDROID_NDK or the one pinned below).
+# probes it), NASM for x86_64, and an Android NDK (ANDROID_NDK or the one pinned below).
 set -euo pipefail
 
 LIBREMPEG_URL=https://github.com/librempeg/librempeg
@@ -46,7 +46,9 @@ if [ ! -d "$SRC/.git" ]; then
     # autocrlf off: configure is a shell script and dies on CRLF.
     git -c core.autocrlf=false clone "$LIBREMPEG_URL" "$SRC"
 fi
-git -C "$SRC" -c core.autocrlf=false fetch --depth 1 origin "$LIBREMPEG_COMMIT" 2>/dev/null || true
+if ! git -C "$SRC" cat-file -e "$LIBREMPEG_COMMIT^{commit}" 2>/dev/null; then
+    git -C "$SRC" -c core.autocrlf=false fetch --depth 1 origin "$LIBREMPEG_COMMIT"
+fi
 git -C "$SRC" -c advice.detachedHead=false checkout -q "$LIBREMPEG_COMMIT"
 
 build_abi() {
@@ -89,7 +91,7 @@ build_abi() {
         -I"$native_prefix/include" "$HERE/ffmpeg_jni.cc" \
         -L"$native_prefix/lib" \
         -Wl,--start-group -lavcodec -lavfilter -lavutil -Wl,--end-group -llog -lm \
-        -static-libstdc++ -Wl,--exclude-libs,ALL -Wl,--gc-sections \
+        -static-libstdc++ -Wl,--no-undefined -Wl,--exclude-libs,ALL -Wl,--gc-sections \
         -Wl,-z,max-page-size=16384 -Wl,-soname,libffmpegJNI.so \
         -o "$out/libffmpegJNI.so"
     "$TC/llvm-strip$EXE" --strip-unneeded "$out/libffmpegJNI.so"
@@ -101,8 +103,11 @@ for abi in $ABIS; do
     case $abi in
         arm64-v8a) build_abi arm64-v8a aarch64-linux-android aarch64 armv8-a "" "" ;;
         armeabi-v7a) build_abi armeabi-v7a armv7a-linux-androideabi arm armv7-a "-mfpu=neon -mfloat-abi=softfp" "--enable-neon" ;;
-        # No nasm on the build machine; x86_64 is the emulator, not a phone.
-        x86_64) build_abi x86_64 x86_64-linux-android x86_64 x86-64 "" "--disable-x86asm" ;;
+        x86_64)
+            # This revision calls x86 DSP initializers built only with X86ASM-OBJS.
+            command -v nasm >/dev/null || { echo "NASM is required for x86_64" >&2; exit 1; }
+            build_abi x86_64 x86_64-linux-android x86_64 x86-64 "" "--enable-x86asm"
+            ;;
         *) echo "unknown ABI $abi" >&2; exit 1 ;;
     esac
 done

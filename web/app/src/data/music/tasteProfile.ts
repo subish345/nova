@@ -7,7 +7,7 @@
  * blocking UI or sending personal telemetry off-device.
  */
 
-const STORAGE_KEY = 'niko:taste:v1';
+const STORAGE_KEY = 'nova:taste:v1';
 const MAX_TRACKS = 400;
 const MAX_RECENT_SEQUENCE = 80;
 const DAY_MS = 86_400_000;

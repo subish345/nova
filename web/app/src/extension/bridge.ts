@@ -1,4 +1,4 @@
-import type { Bridge, DetectedExtension } from '@nikomusic/shared/bridge';
+import type { Bridge, DetectedExtension } from '@nova/shared/bridge';
 import { queryClient } from '@/lib/queryClient';
 import { extensionQueryKey } from './useExtension';
 

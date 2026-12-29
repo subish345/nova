@@ -8,9 +8,9 @@ import (
 	"sort"
 	"sync"
 
-	"nikomusic/backend/clock"
-	"nikomusic/backend/codes"
-	"nikomusic/backend/config"
+	"nova/backend/clock"
+	"nova/backend/codes"
+	"nova/backend/config"
 )
 
 // PartyError represents an error with an HTTP status code and wire error code.

@@ -138,7 +138,7 @@
     <string name="widget_previous">पिछला</string>
     <string name="widget_artwork">एल्बम आर्ट</string>
     <string name="widget_nothing_played">अभी तक कुछ नहीं चलाया गया</string>
-    <string name="widget_open_nikomusic">Nova खोलें</string>
+    <string name="widget_open_nova">Nova खोलें</string>
     <string name="widget_preview_title">गाने का शीर्षक</string>
     <string name="widget_preview_artist">कलाकार</string>
     <string name="widget_pill_label">अभी चल रहा है 4×1</string>
@@ -335,7 +335,7 @@
     <string name="downloads_finished">डाउनलोड · पूरे हुए</string>
     <string name="downloading_progress">डाउनलोड हो रहा है · %1$d%%</string>
     <string name="starting">शुरू हो रहा है</string>
-    <string name="saved_to_nikomusic_folder">Music/NikoMusic में सेव किया गया</string>
+    <string name="saved_to_nova_folder">Music/Nova में सेव किया गया</string>
     <string name="nothing_downloading">कुछ भी डाउनलोड नहीं हो रहा</string>
     <string name="nothing_to_explore">अभी एक्सप्लोर करने के लिए कुछ नहीं है</string>
     <string name="no_youtube_music_results">YouTube Music से कोई नतीजे नहीं मिले</string>
@@ -684,7 +684,7 @@
     </plurals>
     <string name="no_local_albums">यहां अभी तक कुछ भी किसी एल्बम या प्लेलिस्ट का हिस्सा नहीं है। पूरा एल्बम या प्लेलिस्ट डाउनलोड करें और यह यहां दिखेगा।</string>
     <string name="play_your_replay">अपना Replay चलाएं</string>
-    <string name="counted_on_device_with_nikomusic">इस डिवाइस पर Nova के साथ गिना गया</string>
+    <string name="counted_on_device_with_nova">इस डिवाइस पर Nova के साथ गिना गया</string>
     <string name="this_month">इस महीने</string>
     <string name="this_year">इस साल</string>
     <string name="all_time">अब तक</string>
@@ -772,7 +772,7 @@
     <string name="listen_together_custom_server_dialog_message">यह पार्टी एक बाहरी सर्वर पर चल रही है:\n\n%1$s\n\nक्या आप अपना पार्टी सर्वर बदलकर पार्टी %2$s में शामिल होना चाहते हैं?</string>
     <string name="listen_together_custom_server_switch_and_join">बदलें और शामिल हों</string>
     <string name="listen_together_official_server_dialog_title">आधिकारिक सर्वर पर जाएँ?</string>
-    <string name="listen_together_official_server_dialog_message">यह पार्टी Niko Music के आधिकारिक सर्वर पर चल रही है।\n\nक्या आप आधिकारिक सर्वर पर लौटकर पार्टी %1$s में शामिल होना चाहते हैं?</string>
+    <string name="listen_together_official_server_dialog_message">यह पार्टी Nova के आधिकारिक सर्वर पर चल रही है।\n\nक्या आप आधिकारिक सर्वर पर लौटकर पार्टी %1$s में शामिल होना चाहते हैं?</string>
     <string name="listen_together_switch_failed_stayed_in_party">पार्टी में शामिल नहीं हो सके: %1$s। आप पार्टी %2$s में बने रहेंगे।</string>
     <string name="listen_together_switch_failed">पार्टी में शामिल नहीं हो सके: %1$s।</string>
     <string name="listen_together_ping">%1$d ms</string>
@@ -1353,6 +1353,7 @@
     <string name="search_source_addons">ऐडऑन</string>
     <string name="search_addons_none">कोई ऐडऑन चालू नहीं है। सेटिंग → स्रोत में जाकर एक जोड़ें।</string>
     <string name="app_icon">ऐप आइकन</string>
+    <string name="app_icon_themed_hint">थीम वाले आइकॉन चालू होने पर, इस सुविधा वाले लॉन्चर Nova के N को सिस्टम के रंगों में दिखाते हैं।</string>
     <string name="app_icon_default">डिफ़ॉल्ट</string>
     <string name="show_queue_history">कतार का इतिहास दिखाएँ</string>
     <string name="show_queue_history_subtitle">कतार में “अभी चल रहा है” के ऊपर पहले चले 25 तक गाने दिखाएँ</string>
@@ -1603,17 +1604,17 @@
     <string name="daily_discovery_loading">आज की खोज तैयार हो रही है…</string>
     <string name="daily_discovery_empty">बेहतर AI सुझाव पाने के लिए कुछ गाने सुनें या पसंद करें।</string>
     <string name="daily_discovery_offline_cached">ऑफ़लाइन · सहेजी गई रोज़ की खोज दिखाई जा रही है</string>
-    <string name="daily_discovery_offline_empty">आप ऑफ़लाइन हैं। आज की खोज लोड करने के लिए फिर से जुड़ें।</string>
+    <string name="daily_discovery_offline_empty">ऑफ़लाइन मिक्स के लिए संगीत डाउनलोड करें या स्थानीय गाने जोड़ें।</string>
     <string name="daily_discovery_opt_in_title">AI के साथ रोज़ की खोज खोलें</string>
-    <string name="daily_discovery_opt_in_body">पसंदीदा और छोड़े गए गानों, मूड और AutoMix की गति व ऊर्जा के आधार पर रोज़ नए कलाकार खोजने के लिए AI वैयक्तिकरण चालू करें। केवल आपकी पसंद का गुमनाम सार भेजा जाता है, आपका Google खाता या पूरा इतिहास कभी नहीं।</string>
+    <string name="daily_discovery_opt_in_body">Nova आपके सुने, पसंद किए, छोड़े और सहेजे गए गानों से इसी डिवाइस पर रोज़ाना मिक्स बनाता है। आपकी पसंद और फ़ीडबैक यहीं रहते हैं।</string>
     <string name="daily_discovery_enable_ai">AI खोज चालू करें</string>
     <string name="daily_discovery_privacy_controls">निजता और AI</string>
     <string name="daily_discovery_privacy_title">AI वैयक्तिकरण और निजता</string>
-    <string name="daily_discovery_privacy_subtitle">सर्वर पर पारदर्शी चयन, नियंत्रण आपके हाथ में</string>
-    <string name="daily_discovery_privacy_body">चालू करने पर Nova सर्वर को आपके शीर्ष गानों, पसंदीदा कलाकारों, शैलियों, मूड, औसत गति व ऊर्जा और सुझावों पर आपकी राय का संक्षिप्त सार भेजता है। ऐप में API कुंजियाँ कभी नहीं रखी जातीं।</string>
+    <string name="daily_discovery_privacy_subtitle">इसी डिवाइस पर वैयक्तिकरण</string>
+    <string name="daily_discovery_privacy_body">Nova आपके सुने, पसंद किए, छोड़े और सहेजे गए गानों से इसी डिवाइस पर रोज़ाना मिक्स बनाता है। आपकी पसंद और फ़ीडबैक यहीं रहते हैं।</string>
     <string name="daily_discovery_privacy_never_sent">आपका Google साइन-इन टोकन, ईमेल पता, सुनने का सटीक समय या व्यक्तिगत पहचान कभी नहीं भेजी जाती।</string>
     <string name="daily_discovery_ai_personalization">AI के साथ रोज़ की खोज</string>
-    <string name="daily_discovery_ai_personalization_subtitle">AI सर्वर को पसंद का गुमनाम सार भेजें</string>
+    <string name="daily_discovery_ai_personalization_subtitle">इसी डिवाइस पर वैयक्तिकरण</string>
     <string name="daily_discovery_show_on_home">रोज़ की खोज छिपाएँ</string>
     <string name="daily_discovery_show_on_home_subtitle">होम से रोज़ की खोज अनुभाग हटाएँ</string>
     <string name="daily_discovery_clear_data">पसंद पर दी गई प्रतिक्रिया और AI कैश मिटाएँ</string>

@@ -39,8 +39,8 @@ buildscript {
  * release tag's alone.
  */
 val androidReleaseRun = providers.gradleProperty("androidReleaseRun").orNull?.toInt()
-extra["nikomusicVersionCode"] = 42 + (androidReleaseRun ?: 0)
-extra["nikomusicVersionName"] = androidReleaseRun?.let { "1.10.$it" } ?: "1.10"
+extra["novaVersionCode"] = 42 + (androidReleaseRun ?: 0)
+extra["novaVersionName"] = androidReleaseRun?.let { "1.10.$it" } ?: "1.10"
 
 /*
  * Bump this by hand before cutting each sideloaded test build ("beta2",
@@ -57,7 +57,7 @@ extra["nikomusicVersionName"] = androidReleaseRun?.let { "1.10.$it" } ?: "1.10"
  * comes. Blanking this line is the one step that turns a beta into a release,
  * so it is the one place to get right.
  */
-extra["nikomusicBetaSuffix"] = ""
+extra["novaBetaSuffix"] = ""
 
 plugins {
     id("com.android.application") version "8.10.1" apply false

@@ -27,7 +27,7 @@
 #include <complex>
 #include <vector>
 
-namespace nikomusic::smart {
+namespace nova::smart {
 namespace {
 
 constexpr double kPi = 3.14159265358979323846;
@@ -216,4 +216,4 @@ BeatSpectrogram ComputeBeatSpectrogram(
   return result;
 }
 
-}  // namespace nikomusic::smart
+}  // namespace nova::smart

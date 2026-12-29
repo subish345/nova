@@ -1,7 +1,6 @@
 package main
 
 import (
-	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -19,14 +18,13 @@ import (
 
 	"github.com/gorilla/websocket"
 
-	"nikomusic/backend/ai"
-	"nikomusic/backend/clock"
-	"nikomusic/backend/codes"
-	"nikomusic/backend/config"
-	"nikomusic/backend/hub"
-	"nikomusic/backend/party"
-	"nikomusic/backend/presence"
-	"nikomusic/backend/protocol"
+	"nova/backend/clock"
+	"nova/backend/codes"
+	"nova/backend/config"
+	"nova/backend/hub"
+	"nova/backend/party"
+	"nova/backend/presence"
+	"nova/backend/protocol"
 )
 
 var (
@@ -38,14 +36,6 @@ var (
 		config.PresenceMaxEntries,
 	)
 	presenceLimiter = newIPRateLimiter(time.Minute, config.PresencePingsPerMinute, config.PresenceRateLimitMaxIPs)
-	aiLimiter = newIPRateLimiter(time.Minute, config.AIRatePerMinute, config.RateLimitMaxEntries)
-	aiRecommender = ai.NewRecommender(ai.Config{
-		GeminiAPIKey:  config.GeminiAPIKey,
-		GeminiModel:   config.GeminiModel,
-		OpenAIAPIKey:  config.OpenAIAPIKey,
-		OpenAIBaseURL: config.OpenAIBaseURL,
-		OpenAIModel:   config.OpenAIModel,
-	})
 	upgrader = websocket.Upgrader{
 		// Answered only to a browser that offered it with its token (see
 		// parseSocketToken); a native client offers no subprotocol and gets none.
@@ -56,51 +46,6 @@ var (
 		},
 	}
 )
-
-func main() {
-	go startHeartbeatTicker()
-	go startPresenceSweeper()
-
-	mux := http.NewServeMux()
-
-	// REST endpoints
-	mux.HandleFunc("GET /{$}", handleRoot)
-	mux.HandleFunc("GET /healthz", handleHealthz)
-	mux.HandleFunc("GET /api/time", handleTime)
-	mux.HandleFunc("POST /api/parties", handleCreateParty)
-	mux.HandleFunc("POST /api/parties/{code}/join", handleJoinParty)
-	mux.HandleFunc("GET /api/parties/{code}", handleGetParty)
-	mux.HandleFunc("GET /api/parties/{code}/preview", handlePreviewParty)
-	mux.HandleFunc("POST /api/parties/{code}/leave", handleLeaveParty)
-
-	// Open-app counter & background AI taste curator
-	mux.HandleFunc("POST /api/presence", handlePresence)
-	mux.HandleFunc("GET /api/stats/live", handleLiveStats)
-	mux.HandleFunc("GET /api/stats/live/badge.svg", handleLiveBadge)
-	mux.HandleFunc("POST /api/ai/recommend", handleAIRecommend)
-
-	// Web invite endpoint
-	mux.HandleFunc("GET /invite/{code}", handleInviteLanding)
-
-	// WebSocket endpoint
-	mux.HandleFunc("GET /ws/parties/{code}", handleWebSocket)
-
-	handler := corsMiddleware(mux)
-
-	addr := fmt.Sprintf("0.0.0.0:%d", config.Port)
-	log.Printf("Niko Music Listen Together (Go) starting on %s...", addr)
-	server := &http.Server{
-		Addr:              addr,
-		Handler:           handler,
-		ReadHeaderTimeout: 10 * time.Second,
-		ReadTimeout:       20 * time.Second,
-		WriteTimeout:      20 * time.Second,
-		IdleTimeout:       60 * time.Second,
-	}
-	if err := server.ListenAndServe(); err != nil {
-		log.Fatalf("Server stopped: %v", err)
-	}
-}
 
 func corsMiddleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -230,13 +175,13 @@ func parseBearerToken(r *http.Request) string {
 }
 
 // Browsers cannot set headers on a WebSocket handshake, so the web player
-// offers its token as a subprotocol instead: "nikomusic.v1, nikomusic.token.<hex>".
+// offers its token as a subprotocol instead: "nova.v1, nova.token.<hex>".
 // It still stays out of the URL, and so out of access logs, which is the reason
-// the header was chosen; the server answers with "nikomusic.v1" alone and never
+// the header was chosen; the server answers with "nova.v1" alone and never
 // echoes the token.
 const (
-	socketProtocol    = "nikomusic.v1"
-	socketTokenPrefix = "nikomusic.token."
+	socketProtocol    = "nova.v1"
+	socketTokenPrefix = "nova.token."
 )
 
 // parseSocketToken reads the party token from the Authorization header (the
@@ -261,7 +206,7 @@ func handleRoot(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	jsonResponse(w, http.StatusOK, map[string]interface{}{
-		"service":    "nikomusic-listen-together",
+		"service":    "nova-listen-together",
 		"members":    store.MemberCount(),
 		"parties":    store.Len(),
 		"serverMs":   clock.NowMs(),
@@ -324,44 +269,6 @@ func handlePresence(w http.ResponseWriter, r *http.Request) {
 		presenceTracker.Close(id)
 	}
 	jsonResponse(w, http.StatusOK, map[string]int{"intervalSec": config.PresenceIntervalSec})
-}
-
-// handleAIRecommend accepts compact background listener taste signatures and returns AI-curated
-// music discovery queries using server-only credentials (never exposed to users).
-func handleAIRecommend(w http.ResponseWriter, r *http.Request) {
-	if !aiLimiter.Allow(clientIP(r)) {
-		jsonError(w, http.StatusTooManyRequests, "rate_limited", "Too many recommendation requests.")
-		return
-	}
-	if origin := r.Header.Get("Origin"); origin != "" && !config.IsAllowedOrigin(origin) {
-		jsonError(w, http.StatusForbidden, "origin_not_allowed", "Origin not allowed.")
-		return
-	}
-	var req ai.RecommendRequest
-	if !decodeJSONBody(w, r, &req) {
-		return
-	}
-	if !aiRecommender.Enabled() {
-		jsonResponse(w, http.StatusOK, ai.RecommendResponse{
-			Enabled: false,
-			Queries: []string{},
-			Artists: []string{},
-		})
-		return
-	}
-	ctx, cancel := context.WithTimeout(r.Context(), 10*time.Second)
-	defer cancel()
-	resp, err := aiRecommender.Recommend(ctx, req)
-	if err != nil {
-		log.Printf("ai recommend error: %v", err)
-		jsonResponse(w, http.StatusOK, ai.RecommendResponse{
-			Enabled: false,
-			Queries: []string{},
-			Artists: []string{},
-		})
-		return
-	}
-	jsonResponse(w, http.StatusOK, resp)
 }
 
 // handleLiveStats is public on purpose: anyone, including a README badge or
@@ -655,7 +562,7 @@ var inviteTemplate = template.Must(template.New("invite").Parse(`<!DOCTYPE html>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Niko Music Listen Together - Party {{.Code}}</title>
+    <title>Nova Listen Together - Party {{.Code}}</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
@@ -790,7 +697,7 @@ var inviteTemplate = template.Must(template.New("invite").Parse(`<!DOCTYPE html>
                 <span>Listen Together • {{.MemberCount}} in party</span>
             </div>
             <h1>Join the Music Party</h1>
-            <p class="subtitle">Opening Niko Music to sync playback in real time.</p>
+            <p class="subtitle">Opening Nova to sync playback in real time.</p>
             <div class="code-box">
                 <div class="code-label">Party Code</div>
                 <div class="code-val">{{.Code}}</div>
@@ -798,10 +705,10 @@ var inviteTemplate = template.Must(template.New("invite").Parse(`<!DOCTYPE html>
                     <div class="now-playing">🎵 {{.CurrentSongTitle}} - {{.CurrentSongArtist}}</div>
                 {{end}}
             </div>
-            <a id="joinBtn" href="{{.IntentURI}}" class="btn">Join Party in Niko Music</a>
+            <a id="joinBtn" href="{{.IntentURI}}" class="btn">Join Party in Nova</a>
             <p class="footer-note">
                 Didn’t open automatically? Tap the button above.{{if .ReleasesURL}}<br>
-                Don't have Niko Music yet? <a href="{{.ReleasesURL}}" target="_blank" rel="noopener">Download it here</a>.{{end}}
+                Don't have Nova yet? <a href="{{.ReleasesURL}}" target="_blank" rel="noopener">Download it here</a>.{{end}}
             </p>
             <script>
                 var intentUri = {{.IntentURI}};
@@ -855,8 +762,11 @@ func requestOrigin(r *http.Request) string {
 }
 
 func handleInviteLanding(w http.ResponseWriter, r *http.Request) {
+	serveInvite(w, r, requestOrigin(r))
+}
+
+func serveInvite(w http.ResponseWriter, r *http.Request, origin string) {
 	code := codes.Normalise(r.PathValue("code"))
-	origin := requestOrigin(r)
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 
 	if len(code) != codes.CodeLength {
@@ -878,8 +788,8 @@ func handleInviteLanding(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	deepLink := fmt.Sprintf("nikomusic://party/%s?server=%s", url.PathEscape(code), url.QueryEscape(origin))
-	intentURI := fmt.Sprintf("intent://party/%s?server=%s#Intent;scheme=nikomusic;end", url.PathEscape(code), url.QueryEscape(origin))
+	deepLink := fmt.Sprintf("nova://party/%s?server=%s", url.PathEscape(code), url.QueryEscape(origin))
+	intentURI := fmt.Sprintf("intent://party/%s?server=%s#Intent;scheme=nova;end", url.PathEscape(code), url.QueryEscape(origin))
 
 	currentSongTitle := ""
 	currentSongArtist := ""
@@ -1328,7 +1238,9 @@ func startPresenceSweeper() {
 	}
 }
 
-func startHeartbeatTicker() {
+func startHeartbeatTicker() { heartbeatUntil(nil) }
+
+func heartbeatUntil(done <-chan struct{}) {
 	interval := time.Duration(config.StateHeartbeatMs) * time.Millisecond
 	if interval < 1*time.Second {
 		interval = 1 * time.Second
@@ -1336,7 +1248,12 @@ func startHeartbeatTicker() {
 	ticker := time.NewTicker(interval)
 	defer ticker.Stop()
 
-	for range ticker.C {
+	for {
+		select {
+		case <-done:
+			return
+		case <-ticker.C:
+		}
 		now := clock.NowMs()
 		for _, p := range store.All() {
 			if len(hubInst.MembersOnline(p.Code)) > 0 {

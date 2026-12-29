@@ -1,11 +1,11 @@
 /** The Vite dev server (web/app/vite.config.ts pins the port). */
 const DEV_ORIGIN = 'http://localhost:5173';
 
-const STORE_BUILD = process.env.NIKOMUSIC_STORE_BUILD === '1';
-const CONFIGURED_ORIGINS = process.env.NIKOMUSIC_SITE_ORIGINS?.trim();
+const STORE_BUILD = process.env.NOVA_STORE_BUILD === '1';
+const CONFIGURED_ORIGINS = process.env.NOVA_SITE_ORIGINS?.trim();
 
 if (STORE_BUILD && !CONFIGURED_ORIGINS) {
-  throw new Error('NIKOMUSIC_SITE_ORIGINS must be set when NIKOMUSIC_STORE_BUILD=1.');
+  throw new Error('NOVA_SITE_ORIGINS must be set when NOVA_STORE_BUILD=1.');
 }
 
 /**
@@ -14,7 +14,7 @@ if (STORE_BUILD && !CONFIGURED_ORIGINS) {
  * content-script matches (Firefox) and the DNR rules' initiatorDomains.
  *
  * Defaults to http://localhost:5173 in local development. Store builds require
- * NIKOMUSIC_SITE_ORIGINS (comma-separated) so a published extension never
+ * NOVA_SITE_ORIGINS (comma-separated) so a published extension never
  * answers localhost or an unintended third-party domain. The first origin is
  * the one the popup links to.
  */

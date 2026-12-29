@@ -141,7 +141,7 @@
     <string name="widget_previous">Poprzedni</string>
     <string name="widget_artwork">Okładka albumu</string>
     <string name="widget_nothing_played">Nic nie zostało odtworzone</string>
-    <string name="widget_open_nikomusic">Open Nova</string>
+    <string name="widget_open_nova">Open Nova</string>
     <string name="widget_preview_title">Tytuł utworu</string>
     <string name="widget_preview_artist">Artysta</string>
     <string name="widget_pill_label">Now playing 4×1</string>
@@ -168,7 +168,7 @@
     <string name="cancel_all">Anuluj wszystkie</string>
     <string name="language">Język</string>
     <string name="app_language">Język aplikacji</string>
-    <string name="app_language_description">Wybierz język używany przez NikoMusic.</string>
+    <string name="app_language_description">Wybierz język używany przez Nova.</string>
     <string name="english">Angielski</string>
     <string name="spanish">Hiszpański</string>
     <string name="french">Francuski</string>
@@ -298,7 +298,7 @@
     <string name="discord_presence_footer">Karta aktualizuje się, gdy zmieni się utwór, pozycja lub stan odtwarzania. Znika, gdy odtwarzanie się zatrzyma.</string>
     <string name="discord_show_audio_quality">Pokaż jakość dźwięku</string>
     <string name="discord_show_audio_quality_subtitle">Parametry Hi-Res, bezstratne i Dolby na karcie statusu</string>
-    <string name="discord_sign_in_footer">Logowanie otwiera stronę logowania Discord. Nic nie jest wpisywane do NikoMusic.</string>
+    <string name="discord_sign_in_footer">Logowanie otwiera stronę logowania Discord. Nic nie jest wpisywane do Nova.</string>
     <string name="discord_token">Token Discord</string>
     <string name="discord_token_description">Wklej token swojego konta Discord. Pozostaje on zaszyfrowany na tym urządzeniu i jest wysyłany tylko do Discorda.</string>
     <string name="discord_token_rejected">Discord odrzucił ten token.</string>
@@ -333,7 +333,7 @@
     <string name="downloads_finished">Pobieranie · zakończone</string>
     <string name="downloading_progress">Pobieranie · %1$d%%</string>
     <string name="starting">Rozpoczynanie</string>
-    <string name="saved_to_nikomusic_folder">Zapisano w Music/NikoMusic</string>
+    <string name="saved_to_nova_folder">Zapisano w Music/Nova</string>
     <string name="nothing_downloading">Nic się nie pobiera</string>
     <string name="nothing_to_explore">Nie ma teraz nic do odkrycia</string>
     <string name="no_youtube_music_results">Brak wyników z YouTube Music</string>
@@ -631,7 +631,7 @@
     <string name="no_listening_history">brak historii odtwarzania</string>
     <string name="no_local_albums">Nic stąd jeszcze nie należy do albumu ani playlisty. Pobierz cały album lub playlistę, a pojawi się tutaj.</string>
     <string name="play_your_replay">Odtwórz swój Replay</string>
-    <string name="counted_on_device_with_nikomusic">Obliczono na tym urządzeniu z Nova</string>
+    <string name="counted_on_device_with_nova">Obliczono na tym urządzeniu z Nova</string>
     <string name="this_month">Ten miesiąc</string>
     <string name="this_year">Ten rok</string>
     <string name="all_time">Cały czas</string>
@@ -808,7 +808,7 @@
     <string name="listen_together_custom_server_dialog_message">Ta impreza działa na zewnętrznym serwerze:\n\n%1$s\n\nCzy chcesz zmienić serwer imprez i dołączyć do imprezy %2$s?</string>
     <string name="listen_together_custom_server_switch_and_join">Zmień i dołącz</string>
     <string name="listen_together_official_server_dialog_title">Przełączyć na oficjalny serwer?</string>
-    <string name="listen_together_official_server_dialog_message">Ta impreza działa na oficjalnym serwerze NikoMusic.\n\nCzy chcesz wrócić na oficjalny serwer i dołączyć do imprezy %1$s?</string>
+    <string name="listen_together_official_server_dialog_message">Ta impreza działa na oficjalnym serwerze Nova.\n\nCzy chcesz wrócić na oficjalny serwer i dołączyć do imprezy %1$s?</string>
     <string name="listen_together_switch_failed_stayed_in_party">Nie udało się dołączyć do imprezy: %1$s. Pozostajesz na imprezie %2$s.</string>
     <string name="listen_together_switch_failed">Nie udało się dołączyć do imprezy: %1$s.</string>
     <string name="listen_together_ping">%1$d ms</string>
@@ -1393,6 +1393,7 @@
     <string name="search_source_addons">Dodatki</string>
     <string name="search_addons_none">Brak włączonych dodatków. Dodaj jeden w Ustawienia → Źródła.</string>
     <string name="app_icon">Ikona aplikacji</string>
+    <string name="app_icon_themed_hint">Gdy ikony tematyczne są włączone, zgodne programy uruchamiające wyświetlają literę N aplikacji Nova w kolorach systemu.</string>
     <string name="app_icon_default">Domyślna</string>
     <string name="show_queue_history">Pokaż historię kolejki</string>
     <string name="show_queue_history_subtitle">Pokazuje do 25 wcześniej odtworzonych utworów nad pozycją „Teraz odtwarzane” w kolejce</string>
@@ -1458,7 +1459,7 @@
     <string name="bit_perfect_output">Wyjście bit-perfect</string>
     <string name="bit_perfect_bypassed_footer">Wyjście bit-perfect jest gotowe, więc wyszarzone ustawienia są pomijane, a wersje Dolby Atmos nie są pobierane. Zadziałają ponownie po odłączeniu DAC lub wyłączeniu trybu.</string>
     <string name="bit_perfect_sheet_warning">Wysyła utwór do DAC bez zmian. Equalizer, normalizacja głośności, crossfade, Automix, szybkość odtwarzania i głośność Nova są pomijane.</string>
-    <string name="bit_perfect_mode_off_subtitle">Dźwięk przechodzi przez mikser Androida i efekty NikoMusic.</string>
+    <string name="bit_perfect_mode_off_subtitle">Dźwięk przechodzi przez mikser Androida i efekty Nova.</string>
     <string name="bit_perfect_mode_usb_android">DAC USB</string>
     <string name="bit_perfect_mode_usb_android_subtitle">Android 14 otwiera DAC z częstotliwością i głębią bitową każdego utworu, bez miksowania i resamplingu.</string>
     <string name="bit_perfect_requires_android_14">Wymaga Androida 14 lub nowszego</string>
@@ -1655,17 +1656,17 @@
     <string name="daily_discovery_loading">Wybieranie dzisiejszych odkryć…</string>
     <string name="daily_discovery_empty">Posłuchaj kilku piosenek lub je polub, by poprawić rekomendacje AI.</string>
     <string name="daily_discovery_offline_cached">Offline · Zapisane odkrycia dnia</string>
-    <string name="daily_discovery_offline_empty">Brak połączenia. Połącz się, aby wczytać odkrycia dnia.</string>
+    <string name="daily_discovery_offline_empty">Pobierz muzykę lub dodaj lokalne utwory, aby utworzyć miks offline.</string>
     <string name="daily_discovery_opt_in_title">Odblokuj odkrycia dnia z AI</string>
-    <string name="daily_discovery_opt_in_body">Włącz personalizację AI, aby codziennie odkrywać artystów na podstawie ulubionych i pomijanych utworów, nastroju oraz tempa i energii AutoMix. Wysyłamy tylko anonimowe podsumowanie gustu, nigdy konto Google ani pełną historię.</string>
+    <string name="daily_discovery_opt_in_body">Nova tworzy codzienny miks na tym urządzeniu na podstawie historii, polubień, pominiętych utworów i zapisanej muzyki. Twoje preferencje i opinie pozostają tutaj.</string>
     <string name="daily_discovery_enable_ai">Włącz odkrycia AI</string>
     <string name="daily_discovery_privacy_controls">Prywatność i AI</string>
     <string name="daily_discovery_privacy_title">Personalizacja AI i prywatność</string>
-    <string name="daily_discovery_privacy_subtitle">Przejrzysty dobór na serwerze pod Twoją kontrolą</string>
-    <string name="daily_discovery_privacy_body">Po włączeniu Nova wysyła na serwer podsumowanie ulubionych utworów, artystów, gatunków, nastrojów, średniego tempa i energii oraz opinii o odkryciach. Aplikacja nie przechowuje kluczy API.</string>
+    <string name="daily_discovery_privacy_subtitle">Personalizacja na tym urządzeniu</string>
+    <string name="daily_discovery_privacy_body">Nova tworzy codzienny miks na tym urządzeniu na podstawie historii, polubień, pominiętych utworów i zapisanej muzyki. Twoje preferencje i opinie pozostają tutaj.</string>
     <string name="daily_discovery_privacy_never_sent">Nigdy nie wysyłamy tokena logowania Google, adresu e-mail, dokładnych czasów odtwarzania ani identyfikatorów osobistych.</string>
     <string name="daily_discovery_ai_personalization">Odkrycia dnia z AI</string>
-    <string name="daily_discovery_ai_personalization_subtitle">Wysyłaj anonimowe podsumowania gustu na serwer AI</string>
+    <string name="daily_discovery_ai_personalization_subtitle">Personalizacja na tym urządzeniu</string>
     <string name="daily_discovery_show_on_home">Ukryj odkrycia dnia</string>
     <string name="daily_discovery_show_on_home_subtitle">Usuń odkrycia dnia z ekranu głównego</string>
     <string name="daily_discovery_clear_data">Wyczyść oceny i pamięć podręczną AI</string>

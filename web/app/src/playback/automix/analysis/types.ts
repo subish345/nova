@@ -12,11 +12,11 @@ export interface TrackTags {
   album?: string;
 }
 
-// NikoMusic: 9 fixes intro/outro energy bounds so dynamic songs never chop mid-track; 8 records music videos, 7 widens the vocal mask to the loop searches, 6 adds Beat This! (re-exported), 5 the vocal mask; 3 since the gap-tolerant fitGrid (beatgrid.ts) and the head/tail
+// Nova: 9 fixes intro/outro energy bounds so dynamic songs never chop mid-track; 8 records music videos, 7 widens the vocal mask to the loop searches, 6 adds Beat This! (re-exported), 5 the vocal mask; 3 since the gap-tolerant fitGrid (beatgrid.ts) and the head/tail
 // grids; AutoMix's whole-track grids were mostly unusable on real songs.
 export const ANALYSIS_VERSION = 9;
 
-/** NikoMusic: Beat This!'s beats and downbeats over one window, on the track's timeline. */
+/** Nova: Beat This!'s beats and downbeats over one window, on the track's timeline. */
 export interface BeatSide {
   beats: number[];
   downbeats: number[];
@@ -25,14 +25,14 @@ export interface BeatSide {
   confidence: number;
 }
 
-/** NikoMusic: the open-unmix vocal curve over one window: curve[i] is at startSec + i / fps. */
+/** Nova: the open-unmix vocal curve over one window: curve[i] is at startSec + i / fps. */
 export interface VocalWindow {
   startSec: number;
   fps: number;
   curve: number[];
 }
 
-/** NikoMusic: a beat grid fitted to one stretch of the track. */
+/** Nova: a beat grid fitted to one stretch of the track. */
 export interface LocalGrid {
   bpm: number;
   beatIntervalSec: number;
@@ -46,7 +46,7 @@ export interface TrackAnalysis {
   tags: TrackTags;
   durationSec: number;
   /**
-   * NikoMusic: bpm, beatIntervalSec, firstDownbeatSec and gridConfidence are
+   * Nova: bpm, beatIntervalSec, firstDownbeatSec and gridConfidence are
    * fitted to the track's opening (where it is mixed in); [tailGrid] to its
    * last two minutes (where it is mixed out). A breakdown that comes back on
    * a different phase can't break either one.
@@ -66,18 +66,18 @@ export interface TrackAnalysis {
   energyCurve: number[];
   introEndSec: number | null;
   outroStartSec: number | null;
-  /** NikoMusic: the grid where the track is mixed out; null when no beat was found there. */
+  /** Nova: the grid where the track is mixed out; null when no beat was found there. */
   tailGrid?: LocalGrid | null;
-  /** NikoMusic: Beat This! over the opening (where it's mixed in) and the end (where it's mixed out). */
+  /** Nova: Beat This! over the opening (where it's mixed in) and the end (where it's mixed out). */
   headBeats?: BeatSide | null;
   tailBeats?: BeatSide | null;
   /**
-   * NikoMusic: YouTube serves this as a music video, not the song. Its audio
+   * Nova: YouTube serves this as a music video, not the song. Its audio
    * often differs from the album cut (a spoken intro, a longer outro), so its
    * synced lyrics don't line up, and the loop mix leaves it alone.
    */
   musicVideo?: boolean;
-  /** NikoMusic: vocal curves over the opening and the end; empty when the model couldn't run. */
+  /** Nova: vocal curves over the opening and the end; empty when the model couldn't run. */
   vocals?: VocalWindow[];
   analysisVersion: number;
   manualOverrides?: {

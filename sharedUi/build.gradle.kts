@@ -103,7 +103,7 @@ kotlin {
 }
 
 android {
-    namespace = "com.music.nikomusic.sharedui"
+    namespace = "com.music.nova.sharedui"
     compileSdk = 36
     defaultConfig {
         minSdk = 26
@@ -112,6 +112,6 @@ android {
 
 compose.resources {
     publicResClass = true
-    packageOfResClass = "com.music.nikomusic.sharedui.resources"
+    packageOfResClass = "com.music.nova.sharedui.resources"
     generateResClass = always
 }

@@ -2,7 +2,7 @@ import { ChevronRight } from 'lucide-react';
 import { useState, type ComponentType } from 'react';
 import { FaChrome, FaFirefoxBrowser } from 'react-icons/fa';
 import { SiDiscord, SiSpotify, SiYoutubemusic } from 'react-icons/si';
-import type { Capability } from '@nikomusic/shared/bridge';
+import type { Capability } from '@nova/shared/bridge';
 import { PageHeader } from '@/components/PageHeader';
 import { config } from '@/config';
 import { useExtension, type ExtensionStatus } from '@/extension/useExtension';
@@ -13,6 +13,11 @@ import { DiscordIntegration, SpotifyIntegration } from './IntegrationSettings';
 import { settingsUi } from './settingsStyles';
 
 type Browser = 'chrome' | 'firefox';
+
+const downloadNames: Record<Browser, string> = {
+  chrome: 'Nova-extension-chrome.zip',
+  firefox: 'Nova-extension-firefox.zip',
+};
 
 interface Download {
   browser: Browser;
@@ -29,7 +34,7 @@ const hasCustomFirefoxUrl = Boolean(import.meta.env.VITE_EXTENSION_FIREFOX_URL?.
 
 /**
  * The two builds, as published (extension.json), resolving to
- * /downloads/nikomusic-extension-<browser>.zip (with manifest.json at zip root).
+ * /downloads/nova-extension-<browser>.zip (with manifest.json at zip root).
  */
 function downloadsFor(published: PublishedExtension | null): Download[] {
   return [
@@ -40,13 +45,13 @@ function downloadsFor(published: PublishedExtension | null): Download[] {
       href: !hasCustomChromeUrl && published ? downloadUrl(published.files.chrome) : config.extensionChromeUrl,
       Icon: FaChrome,
       steps: [
-        'Extract the zip into a folder (such as nikomusic-extension-chrome).',
+        `Extract ${downloadNames.chrome} into a folder.`,
         'Open chrome://extensions and turn on Developer mode.',
         'Choose Load unpacked and select that folder (the one containing manifest.json).',
         'Come back to this page: the status above turns to Installed.',
       ],
       updateSteps: [
-        'Extract the new zip into a folder.',
+        `Extract the new ${downloadNames.chrome} into a folder.`,
         'In chrome://extensions, choose Load unpacked and select that folder. It has the same ID, so it takes the old one’s place and keeps your settings.',
         'Delete the old folder, then come back to this page: the version above updates on its own.',
       ],
@@ -58,13 +63,13 @@ function downloadsFor(published: PublishedExtension | null): Download[] {
       href: !hasCustomFirefoxUrl && published ? downloadUrl(published.files.firefox) : config.extensionFirefoxUrl,
       Icon: FaFirefoxBrowser,
       steps: [
-        'Extract the zip into a folder.',
+        `Extract ${downloadNames.firefox} into a folder.`,
         'Open about:debugging#/runtime/this-firefox and choose Load Temporary Add-on.',
         'Select manifest.json inside that folder.',
         'Firefox removes temporary add-ons when it quits; a signed version is coming.',
       ],
       updateSteps: [
-        'Extract the new zip into a folder.',
+        `Extract the new ${downloadNames.firefox} into a folder.`,
         'In about:debugging, choose Load Temporary Add-on and select manifest.json in the new folder.',
         'Come back to this page: the version above updates on its own.',
       ],
@@ -122,7 +127,7 @@ export default function ExtensionPage() {
 
   return (
     <div className={settingsUi.centered}>
-      <PageHeader title="Niko Music Extension" />
+      <PageHeader title="Nova Extension" />
       <div className={settingsUi.body}>
         <section className={settingsUi.group} aria-live="polite">
           <div className={settingsUi.row}>
@@ -162,7 +167,7 @@ export default function ExtensionPage() {
             <a
               className={`${settingsUi.group} ${settingsUi.download} mt-3`}
               href={forUpdate.href}
-              download
+              download={downloadNames[forUpdate.browser]}
               onClick={() => setUpdating(true)}
             >
               <span className={settingsUi.updateDot} aria-hidden="true" />
@@ -196,7 +201,7 @@ export default function ExtensionPage() {
               key={browser}
               className={settingsUi.download}
               href={href}
-              download
+              download={downloadNames[browser]}
               onClick={() => setChosen(browser)}
             >
               <Icon size={28} className="text-primary" />

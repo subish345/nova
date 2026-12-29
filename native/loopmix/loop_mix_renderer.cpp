@@ -1,4 +1,4 @@
-// NikoMusic: the Automix loop mix's renderer. See loop_mix_renderer.h.
+// Nova: the Automix loop mix's renderer. See loop_mix_renderer.h.
 //
 // Copyright (C) 2026 Kushagra Singh. GPL-3.0-or-later, with the rest of NikoMusic.
 #include "loopmix/loop_mix_renderer.h"
@@ -6,7 +6,7 @@
 #include <algorithm>
 #include <cmath>
 
-namespace nikomusic::loopmix {
+namespace nova::loopmix {
 
 namespace {
 
@@ -283,4 +283,4 @@ void Renderer::renderDeck(Deck& deck, int64_t frame, int frames) {
   if (fadeAt >= 0 && heardStart > fadeAt + fadeSamples) deck.finished = true;
 }
 
-}  // namespace nikomusic::loopmix
+}  // namespace nova::loopmix

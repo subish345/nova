@@ -194,7 +194,7 @@
     <string name="widget_previous">Previous</string>
     <string name="widget_artwork">Album art</string>
     <string name="widget_nothing_played">Nothing played yet</string>
-    <string name="widget_open_nikomusic">Open Nova</string>
+    <string name="widget_open_nova">Open Nova</string>
     <string name="widget_preview_title">Song title</string>
     <string name="widget_preview_artist">Artist</string>
     <string name="widget_pill_label">Now playing 4×1</string>
@@ -229,7 +229,7 @@
     <string name="cancel_all">Cancel all</string>
     <string name="language">Language</string>
     <string name="app_language">App language</string>
-    <string name="app_language_description">Choose the language used by NikoMusic.</string>
+    <string name="app_language_description">Choose the language used by Nova.</string>
     <!-- Hidden tester-code field: tap the App language title 10 times. Not translated: testers only. -->
     <string name="tester_code_title" translatable="false">Tester code</string>
     <string name="tester_code_message" translatable="false">For Nova testers. Lets addon verification work on this phone with an unlocked bootloader.</string>
@@ -352,6 +352,7 @@
     <string name="show_listen_together_button">Show Listen Together button</string>
     <string name="show_listen_together_button_subtitle">Off, the player shows only the audio output button between lyrics and the queue</string>
     <string name="app_icon">App icon</string>
+    <string name="app_icon_themed_hint">With themed icons on, supported launchers use your system colors for the Nova N.</string>
     <string name="app_icon_default">Default</string>
     <string name="app_icon_monochrome" translatable="false">Monochrome</string>
     <string name="app_icon_liquid_glass" translatable="false">Liquid Glass</string>
@@ -503,7 +504,7 @@
     <string name="discord_presence_footer">The card updates when the track, position or playback state changes. It clears when playback stops.</string>
     <string name="discord_show_audio_quality">Show audio quality</string>
     <string name="discord_show_audio_quality_subtitle">Hi-Res, lossless and Dolby specs on the presence card</string>
-    <string name="discord_sign_in_footer">Signing in opens Discord\'s login page. Nothing is typed into NikoMusic.</string>
+    <string name="discord_sign_in_footer">Signing in opens Discord\'s login page. Nothing is typed into Nova.</string>
     <string name="discord_token">Discord token</string>
     <string name="discord_token_description">Paste your Discord account token. It stays encrypted on this device and is sent only to Discord.</string>
     <string name="discord_token_rejected">Discord rejected that token.</string>
@@ -576,7 +577,7 @@
     <string name="shared_link">Shared link</string>
     <string name="opened_file">Opened file</string>
     <string name="radio_started">%1$s radio started</string>
-    <string name="saved_to_nikomusic_folder">Saved to Music/NikoMusic</string>
+    <string name="saved_to_nova_folder">Saved to Music/Nova</string>
     <string name="nothing_downloading">Nothing downloading</string>
     <string name="nothing_to_explore">Nothing to explore right now</string>
     <string name="no_youtube_music_results">No results from YouTube Music</string>
@@ -968,7 +969,7 @@
     </plurals>
     <string name="no_local_albums">Nothing here belongs to an album or playlist yet. Download a complete album or playlist and it will appear here.</string>
     <string name="play_your_replay">Play your Replay</string>
-    <string name="counted_on_device_with_nikomusic">Counted on this device with Nova</string>
+    <string name="counted_on_device_with_nova">Counted on this device with Nova</string>
     <string name="this_month">This month</string>
     <string name="replay_this_week">This week</string>
     <string name="replay_period_weekly">Weekly</string>
@@ -1078,7 +1079,7 @@
     <string name="listen_together_custom_server_dialog_message">This party is hosted on an external server:\n\n%1$s\n\nDo you want to switch your party server and join party %2$s?</string>
     <string name="listen_together_custom_server_switch_and_join">Switch &amp; Join</string>
     <string name="listen_together_official_server_dialog_title">Switch to official server?</string>
-    <string name="listen_together_official_server_dialog_message">This party is hosted on the official Niko Music server.\n\nDo you want to switch back to the official server and join party %1$s?</string>
+    <string name="listen_together_official_server_dialog_message">This party is hosted on the official Nova server.\n\nDo you want to switch back to the official server and join party %1$s?</string>
     <string name="listen_together_switch_failed_stayed_in_party">Couldn’t join party: %1$s. Remaining in party %2$s.</string>
     <string name="listen_together_switch_failed">Couldn’t join party: %1$s.</string>
     <string name="listen_together_ping">%1$d ms</string>
@@ -1479,17 +1480,17 @@
     <string name="daily_discovery_loading">Curating today’s discoveries…</string>
     <string name="daily_discovery_empty">Play or like a couple of songs to unlock stronger AI recommendations.</string>
     <string name="daily_discovery_offline_cached">Offline · Showing saved Daily Discovery</string>
-    <string name="daily_discovery_offline_empty">You’re offline. Reconnect to load today’s Daily Discovery.</string>
+    <string name="daily_discovery_offline_empty">Download music or add local songs to build an offline mix.</string>
     <string name="daily_discovery_opt_in_title">Unlock AI Daily Discovery</string>
-    <string name="daily_discovery_opt_in_body">Turn on AI personalization to curate fresh new artists daily from your favourites, skips, moods, and AutoMix tempo/energy. Only an anonymous taste summary is sent — never your Google account or full history.</string>
+    <string name="daily_discovery_opt_in_body">Nova uses your listening history, likes, skips and saved music to build a daily mix on this device. Your taste profile and Discovery feedback stay here.</string>
     <string name="daily_discovery_enable_ai">Turn on AI Discovery</string>
     <string name="daily_discovery_privacy_controls">Privacy &amp; AI</string>
     <string name="daily_discovery_privacy_title">AI Personalization &amp; Privacy</string>
-    <string name="daily_discovery_privacy_subtitle">Transparent backend curation with full user control</string>
-    <string name="daily_discovery_privacy_body">When enabled, Nova sends only a compact summary of your top tracks, preferred artists, genres, mood affinities, average tempo/energy, and discovery feedback to our backend curator — never storing API keys in the app.</string>
-    <string name="daily_discovery_privacy_never_sent">Never sent: your Google sign-in token, email address, raw listening timestamps, or personal identifiers.</string>
+    <string name="daily_discovery_privacy_subtitle">Personalized on this device</string>
+    <string name="daily_discovery_privacy_body">Nova uses your listening history, likes, skips and saved music to build a daily mix on this device. Your taste profile and Discovery feedback stay here.</string>
+    <string name="daily_discovery_privacy_never_sent">Discovery sends no data to a server. Streaming a song still connects to its music provider.</string>
     <string name="daily_discovery_ai_personalization">AI-powered Daily Discovery</string>
-    <string name="daily_discovery_ai_personalization_subtitle">Send anonymized taste summaries to the backend AI curator</string>
+    <string name="daily_discovery_ai_personalization_subtitle">Personalized on this device</string>
     <string name="daily_discovery_show_on_home">Hide Daily Discovery</string>
     <string name="daily_discovery_show_on_home_subtitle">Remove the Daily Discovery section from Home</string>
     <string name="daily_discovery_clear_data">Clear AI taste feedback &amp; cache</string>

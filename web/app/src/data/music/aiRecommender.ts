@@ -1,20 +1,7 @@
-/**
- * Silent background AI & taste recommendation engine.
- *
- * Runs strictly behind the scenes (no user-facing AI UI or API-key config):
- * - Builds an acoustic & behavioural taste fingerprint from listening history,
- *   completions, skips, likes, and cached AutoMix audio analyses (BPM, energy, key).
- * - Optionally queries the backend `/api/ai/recommend` endpoint (server-side AI only)
- *   when a deployment backend URL is configured, degrading silently otherwise.
- * - Expands into unheard songs via artist similarity graphs, watch radios, and search,
- *   then caches clean, fan-upload-free picks for Home, Discover Mix, and AutoPlay.
- */
-
-import { config } from '@/config';
+/** Rank the existing Home snapshot and cached tracks in this browser. */
 import { getAllAnalyses } from '@/playback/automix/db';
 import type { TrackAnalysis } from '@/playback/automix/analysis/types';
 import { artistLine, artistSet } from '@/playback/queue/builder';
-import { fetchArtist, fetchRadio, searchSongs } from './api';
 import {
   isFanReuploadTrack,
   type AudioFeatureHint,
@@ -27,9 +14,9 @@ import {
 import type { TasteProfileData } from './tasteProfile';
 import type { Track } from './types';
 
-const CACHE_KEY = 'niko:ai-discovery:v1';
+const CACHE_KEY = 'nova:ai-discovery:v2';
 const CACHE_TTL_MS = 4 * 60 * 60_000;
-const BACKEND_TIMEOUT_MS = 5000;
+
 
 interface DiscoveryCacheEntry {
   fingerprint: string;
@@ -41,14 +28,10 @@ interface DiscoveryCacheEntry {
   subgenres?: string[];
 }
 
-interface BackendAIResponse {
-  enabled: boolean;
-  provider?: string;
-  queries: string[];
-  artists: string[];
-  subgenres?: string[];
-  avoidKeywords?: string[];
-  tasteSummary?: string;
+let catalog: Track[] = [];
+
+export function setDiscoveryCatalog(tracks: Track[]): void {
+  catalog = tracks;
 }
 
 const EMPTY_TRACKS: Track[] = [];
@@ -272,7 +255,7 @@ export function summarizeTasteForAI(
 
 /**
  * Evaluates which previously AI-recommended tracks the listener ended up loving vs skipping
- * so the backend OpenAI model learns iteratively across sessions.
+ * for local ranking across sessions.
  */
 export function buildFeedbackSignals(
   profile: TasteProfileData,
@@ -300,181 +283,6 @@ export function buildFeedbackSignals(
   return { likedRecommendations, skippedRecommendations };
 }
 
-async function fetchBackendAISeeds(params: {
-  mode: RankingMode;
-  mood?: MoodDefinition | null;
-  summary: ReturnType<typeof summarizeTasteForAI>;
-  priorCache: DiscoveryCacheEntry | null;
-  profile: TasteProfileData;
-}): Promise<BackendAIResponse | null> {
-  const base = config.partyServerUrl.trim().replace(/\/+$/, '');
-  if (!base) return null;
-
-  const feedback = params.priorCache?.tracks.length
-    ? buildFeedbackSignals(params.profile, params.priorCache.tracks)
-    : { likedRecommendations: [], skippedRecommendations: [] };
-
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), BACKEND_TIMEOUT_MS);
-  try {
-    const res = await fetch(`${base}/api/ai/recommend`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      cache: 'no-store',
-      signal: controller.signal,
-      body: JSON.stringify({
-        mode: params.mode,
-        mood: params.mood?.title ?? '',
-        topTracks: params.summary.topTracks.map((t) => ({ title: t.title, artist: t.artist })),
-        likedArtists: params.summary.likedArtists,
-        skippedArtists: params.summary.skippedArtists,
-        likedRecommendations: feedback.likedRecommendations,
-        skippedRecommendations: feedback.skippedRecommendations,
-        priorPersona: params.priorCache?.tasteSummary ?? '',
-        preferredScripts: params.summary.signature.preferredScripts,
-        audio:
-          params.summary.signature.avgBpm !== null
-            ? {
-                avgBpm: params.summary.signature.avgBpm,
-                avgEnergy: params.summary.signature.avgEnergy ?? 0.5,
-                topKeys: params.summary.signature.topKeys ?? [],
-              }
-            : undefined,
-      }),
-    });
-    if (!res.ok) return null;
-    const data = (await res.json()) as Partial<BackendAIResponse>;
-    if (!data?.enabled) return null;
-    return {
-      enabled: true,
-      provider: data.provider,
-      queries: Array.isArray(data.queries) ? data.queries : [],
-      artists: Array.isArray(data.artists) ? data.artists : [],
-      subgenres: Array.isArray(data.subgenres) ? data.subgenres : [],
-      avoidKeywords: Array.isArray(data.avoidKeywords) ? data.avoidKeywords : [],
-      tasteSummary: typeof data.tasteSummary === 'string' ? data.tasteSummary : undefined,
-    };
-  } catch {
-    return null;
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
-/** Finds adjacent artists & fresh tracks silently in the background via YouTube Music graph. */
-async function expandLocalTasteGraph(
-  summary: ReturnType<typeof summarizeTasteForAI>,
-  backendSeeds: BackendAIResponse | null,
-  excludeArtists: Set<string>,
-): Promise<Track[]> {
-  const out: Track[] = [];
-  const seenIds = new Set<string>();
-  const push = (t: Track) => {
-    if (!t.videoId || !t.title || t.unavailable || seenIds.has(t.videoId)) return;
-    if (isFanReuploadTrack(t.title, artistLine(t))) return;
-    const credits = [...artistSet(artistLine(t))];
-    if (credits.length > 0 && credits.every((a) => excludeArtists.has(a))) return;
-    seenIds.add(t.videoId);
-    out.push(t);
-  };
-
-  // 1. Resolve any backend LLM-curated discovery queries first.
-  const aiQueries = (backendSeeds?.queries ?? []).slice(0, 5);
-  if (aiQueries.length > 0) {
-    const queryResults = await Promise.all(
-      aiQueries.map(async (q) => {
-        try {
-          return await searchSongs(q);
-        } catch {
-          return [];
-        }
-      }),
-    );
-    for (const songs of queryResults) {
-      for (const track of songs.slice(0, 4)) push(track);
-    }
-  }
-
-  // 2. Adjacent-artist expansion from top favorite artists' YouTube radio & related artist shelves.
-  const seedTrackIds = summary.topTracks.slice(0, 3).map((t) => t.videoId);
-  const radioTracks = await Promise.all(
-    seedTrackIds.map(async (id) => {
-      try {
-        const res = await fetchRadio(id);
-        return res.candidates.filter((c) => !c.isVideo).map((c) => c.track);
-      } catch {
-        return [];
-      }
-    }),
-  );
-
-  const channelIds = new Set<string>();
-  for (const list of radioTracks) {
-    for (const track of list) {
-      push(track);
-      for (const a of track.artists) {
-        if (a.id && !excludeArtists.has(a.name.toLowerCase())) {
-          channelIds.add(a.id);
-        }
-      }
-    }
-  }
-
-  // Pull top unheard songs from up to 2 related artists discovered in radio.
-  const artistPages = await Promise.all(
-    [...channelIds].slice(0, 2).map(async (chId) => {
-      try {
-        return await fetchArtist(chId);
-      } catch {
-        return null;
-      }
-    }),
-  );
-  for (const page of artistPages) {
-    if (!page) continue;
-    for (const song of page.topSongs.slice(0, 8)) push(song);
-    for (const shelf of page.shelves) {
-      const lower = shelf.title.toLowerCase();
-      if (!lower.includes('similar') && !lower.includes('fans') && !lower.includes('single') && !lower.includes('release')) {
-        continue;
-      }
-      for (const item of shelf.items.slice(0, 4)) {
-        if (item.kind === 'song') {
-          push({
-            videoId: item.id,
-            title: item.title,
-            artists: item.artists,
-            album: item.album,
-            durationSec: item.durationSec,
-            explicit: item.explicit,
-            thumbnail: item.thumbnail,
-            index: null,
-            plays: null,
-          });
-        }
-      }
-    }
-  }
-
-  // 3. Fallback curated taste query for backend AI artists if needed.
-  if (out.length < 10 && backendSeeds?.artists.length) {
-    const artistSearches = await Promise.all(
-      backendSeeds.artists.slice(0, 2).map(async (name) => {
-        try {
-          return await searchSongs(name);
-        } catch {
-          return [];
-        }
-      }),
-    );
-    for (const songs of artistSearches) {
-      for (const s of songs.slice(0, 4)) push(s);
-    }
-  }
-
-  return out;
-}
-
 /**
  * Quietly refreshes cached background discoveries when listener taste has evolved or expired.
  * Never throws, never blocks rendering, and exposes zero user-facing AI UI.
@@ -493,7 +301,7 @@ export async function warmBackgroundTasteAI(
     return getCachedTasteDiscoveries();
   }
 
-  const cacheKey = `${mode}:${mood?.id ?? ''}:${summary.fingerprint}`;
+  const cacheKey = `${new Date().toDateString()}:${catalog.length}:${mode}:${mood?.id ?? ''}:${summary.fingerprint}`;
   const existing = readStorageCache();
   if (
     existing &&
@@ -509,17 +317,17 @@ export async function warmBackgroundTasteAI(
   }
 
   inFlightKey = cacheKey;
-  inFlightPromise = (async () => {
+  inFlightPromise = Promise.resolve().then(() => {
     try {
-      const backendSeeds = await fetchBackendAISeeds({
-        mode,
-        mood,
-        summary,
-        priorCache: existing,
-        profile,
-      });
       const avoidSet = new Set(summary.signature.avoidedArtists ?? []);
-      const discovered = await expandLocalTasteGraph(summary, backendSeeds, avoidSet);
+      const tracks = new Map<string, Track>();
+      for (const t of [...catalog, ...(existing?.tracks ?? [])]) {
+        if (t.unavailable || !t.videoId || tracks.has(t.videoId)) continue;
+        if (isFanReuploadTrack(t.title, artistLine(t))) continue;
+        if ([...artistSet(artistLine(t))].some(a => avoidSet.has(a))) continue;
+        tracks.set(t.videoId, t);
+      }
+      const discovered = [...tracks.values()];
       if (!discovered.length) return getCachedTasteDiscoveries();
 
       const candidates: ScoredCandidate[] = discovered.map((track) => ({ track }));
@@ -539,9 +347,7 @@ export async function warmBackgroundTasteAI(
           updatedAt: Date.now(),
           tracks: ranked,
           recommendedIds: ranked.map((t) => t.videoId),
-          avoidKeywords: backendSeeds?.avoidKeywords ?? existing?.avoidKeywords ?? [],
-          tasteSummary: backendSeeds?.tasteSummary || existing?.tasteSummary,
-          subgenres: backendSeeds?.subgenres?.length ? backendSeeds.subgenres : existing?.subgenres,
+          avoidKeywords: [],
         });
       }
       return ranked;
@@ -553,7 +359,7 @@ export async function warmBackgroundTasteAI(
         inFlightPromise = null;
       }
     }
-  })();
+  });
 
   return inFlightPromise;
 }

@@ -30,12 +30,12 @@ export interface TransitionPlan {
   /** True when grids were unusable and a plain crossfade was scheduled. */
   fallback: boolean;
   /**
-   * NikoMusic: how the blend is played. 'blend' is AutoMix's beatmatch;
+   * Nova: how the blend is played. 'blend' is AutoMix's beatmatch;
    * 'filter' the phone's DJ_FILTER for a pair that can't be beatmatched;
    * 'crossfade' AutoMix's fallback.
    */
   style: 'blend' | 'filter' | 'crossfade' | 'loop';
-  /** NikoMusic: why a pair wasn't beatmatched, for stats for nerds. */
+  /** Nova: why a pair wasn't beatmatched, for stats for nerds. */
   reason: string | null;
 }
 
@@ -467,7 +467,7 @@ export function scheduleTransition(req: TransitionRequest): TransitionPlan {
 }
 
 /**
- * NikoMusic: the bars the scheduler will use for this pair, so callers
+ * Nova: the bars the scheduler will use for this pair, so callers
  * match the capped, clarity-focused AutoMix length.
  */
 export function plannedBars(
@@ -484,7 +484,7 @@ export function plannedBars(
 }
 
 /**
- * NikoMusic: how far the element blend may stretch the incoming song (the
+ * Nova: how far the element blend may stretch the incoming song (the
  * user's call, 2026-10-23; the phone's STRETCH_WINDOW is 0.9..1.1). [rate] is
  * the incoming song's playback rate, outgoing BPM over incoming BPM:
  * - below 1, the incoming song is slowed down: at most 10%;
@@ -498,7 +498,7 @@ const MAX_SLOW_DOWN = 0.1;
 const MAX_SPEED_UP = 0.25;
 
 /**
- * NikoMusic, after the phone's DJ_FILTER (TransitionPlanner.kt): a pair that
+ * Nova, after the phone's DJ_FILTER (TransitionPlanner.kt): a pair that
  * can't be beatmatched still mixes on the outgoing track's phrase. The
  * incoming track starts on its own downbeat cleanly aligned on the outgoing one's,
  * at its own tempo, low-passed; the outgoing track drains away through a

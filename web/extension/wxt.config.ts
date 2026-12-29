@@ -3,20 +3,16 @@ import { defineConfig } from 'wxt';
 import { LYRIC_ORIGINS, patternOf } from './lib/lyricHosts';
 import { matchPatternsFor, SITE_ORIGINS } from './site.config';
 
-/** NIKOMUSIC_STORE_BUILD=1 for a Chrome Web Store upload. */
-const STORE_BUILD = process.env.NIKOMUSIC_STORE_BUILD === '1';
+/** NOVA_STORE_BUILD=1 for a Chrome Web Store upload. */
+const STORE_BUILD = process.env.NOVA_STORE_BUILD === '1';
 
-/**
- * Discord presence is user-token automation (prompt §7.3), so it is a build
- * flag: on for the site's own zips, off for a Web Store upload unless
- * DISCORD_PRESENCE=1 says otherwise.
- */
-const DISCORD_PRESENCE = process.env.DISCORD_PRESENCE ? process.env.DISCORD_PRESENCE === '1' : !STORE_BUILD;
+// No Discord registration for Nova. Omit the connect page and permissions.
+const DISCORD_PRESENCE = false;
 const DISCORD_ORIGINS = ['https://discord.com/*'];
 
 const devPublicKey = readFileSync(new URL('./dev-key/public-key.txt', import.meta.url), 'utf8').trim();
-const PROJECT_URL = (process.env.NIKOMUSIC_PROJECT_URL ?? '').trim();
-const FIREFOX_EXTENSION_ID = (process.env.NIKOMUSIC_FIREFOX_EXTENSION_ID ?? 'extension@nikomusic.local').trim();
+const PROJECT_URL = (process.env.NOVA_PROJECT_URL ?? '').trim();
+const FIREFOX_EXTENSION_ID = (process.env.NOVA_FIREFOX_EXTENSION_ID ?? 'extension@nova.local').trim();
 
 export default defineConfig({
   manifestVersion: 3,
@@ -29,8 +25,8 @@ export default defineConfig({
     },
   }),
   manifest: ({ browser }) => ({
-    name: 'Niko Music',
-    description: 'Connects the Niko Music web player to YouTube Music, Spotify and Discord.',
+    name: 'Nova',
+    description: 'Connects the Nova web player to YouTube Music, Spotify and Discord.',
     homepage_url: PROJECT_URL || SITE_ORIGINS[0],
     // `cookies` reads the YouTube session for signed-in requests (phase 5);
     // the cookies themselves never leave the extension (lib/ytAuth.ts).

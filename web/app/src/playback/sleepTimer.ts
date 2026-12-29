@@ -7,7 +7,7 @@ export const SLEEP_STEP_MINUTES = 5;
 export const SLEEP_MAX_MINUTES = 720;
 export const SLEEP_FADE_DURATION_MS = 30_000;
 
-const STORAGE_KEY = 'nikomusic:sleepTimer';
+const STORAGE_KEY = 'nova:sleepTimer';
 
 function loadFadeOutPreference(): boolean {
   try {

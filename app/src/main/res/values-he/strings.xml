@@ -140,7 +140,7 @@
     <string name="widget_previous">הקודם</string>
     <string name="widget_artwork">עטיפת אלבום</string>
     <string name="widget_nothing_played">עדיין לא הושמע דבר</string>
-    <string name="widget_open_nikomusic">פתיחת Nova</string>
+    <string name="widget_open_nova">פתיחת Nova</string>
     <string name="widget_preview_title">שם השיר</string>
     <string name="widget_preview_artist">אמן</string>
     <string name="widget_pill_label">מתנגן כעת 4×1</string>
@@ -167,7 +167,7 @@
     <string name="cancel_all">ביטול הכול</string>
     <string name="language">שפה</string>
     <string name="app_language">שפת האפליקציה</string>
-    <string name="app_language_description">בחירת השפה שבה ישתמש NikoMusic.</string>
+    <string name="app_language_description">בחירת השפה שבה ישתמש Nova.</string>
     <string name="english">אנגלית</string>
     <string name="spanish">ספרדית</string>
     <string name="french">צרפתית</string>
@@ -301,7 +301,7 @@
     <string name="discord_presence_footer">הכרטיס מתעדכן כאשר הרצועה, המיקום או מצב ההפעלה משתנים. הוא נמחק כאשר ההפעלה נפסקת.</string>
     <string name="discord_show_audio_quality">הצגת איכות השמע</string>
     <string name="discord_show_audio_quality_subtitle">מפרטי Hi-Res, Lossless ו-Dolby בכרטיס הנוכחות</string>
-    <string name="discord_sign_in_footer">הכניסה פותחת את עמוד ההתחברות של דיסקורד. שום דבר אינו מוקלד ב-NikoMusic.</string>
+    <string name="discord_sign_in_footer">הכניסה פותחת את עמוד ההתחברות של דיסקורד. שום דבר אינו מוקלד ב-Nova.</string>
     <string name="discord_token">אסימון דיסקורד</string>
     <string name="discord_token_description">הדבק את אסימון החשבון שלך בדיסקורד. הוא נשאר מוצפן על המכשיר הזה ונשלח רק לדיסקורד.</string>
     <string name="discord_token_rejected">דיסקורד דחתה את האסימון הזה.</string>
@@ -336,7 +336,7 @@
     <string name="downloads_finished">הורדות · הסתיימו</string>
     <string name="downloading_progress">מוריד · %1$d%%</string>
     <string name="starting">מתחיל</string>
-    <string name="saved_to_nikomusic_folder">נשמר ב-Music/NikoMusic</string>
+    <string name="saved_to_nova_folder">נשמר ב-Music/Nova</string>
     <string name="nothing_downloading">שום דבר לא יורד</string>
     <string name="nothing_to_explore">אין מה לחקור כרגע</string>
     <string name="no_youtube_music_results">אין תוצאות מ-YouTube Music</string>
@@ -632,7 +632,7 @@
     <string name="no_listening_history">אין היסטוריית האזנה</string>
     <string name="no_local_albums">שום דבר כאן לא שייך עדיין לאלבום או רשימת השמעה. הורד אלבום מלא או רשימת השמעה והם יופיעו כאן.</string>
     <string name="play_your_replay">הפעל את ה-Replay שלך</string>
-    <string name="counted_on_device_with_nikomusic">נספר במכשיר זה עם Nova</string>
+    <string name="counted_on_device_with_nova">נספר במכשיר זה עם Nova</string>
     <string name="this_month">החודש</string>
     <string name="this_year">השנה</string>
     <string name="all_time">כל הזמן</string>
@@ -781,7 +781,7 @@
     <string name="listen_together_custom_server_dialog_message">המסיבה הזו מתארחת בשרת חיצוני:\n\n%1$s\n\nלהחליף את שרת המסיבות ולהצטרף למסיבה %2$s?</string>
     <string name="listen_together_custom_server_switch_and_join">החלפה והצטרפות</string>
     <string name="listen_together_official_server_dialog_title">לעבור לשרת הרשמי?</string>
-    <string name="listen_together_official_server_dialog_message">המסיבה הזו מתארחת בשרת הרשמי של NikoMusic.\n\nלחזור לשרת הרשמי ולהצטרף למסיבה %1$s?</string>
+    <string name="listen_together_official_server_dialog_message">המסיבה הזו מתארחת בשרת הרשמי של Nova.\n\nלחזור לשרת הרשמי ולהצטרף למסיבה %1$s?</string>
     <string name="listen_together_switch_failed_stayed_in_party">לא ניתן להצטרף למסיבה: %1$s. נשארתם במסיבה %2$s.</string>
     <string name="listen_together_switch_failed">לא ניתן להצטרף למסיבה: %1$s.</string>
     <string name="listen_together_ping">%1$d ms</string>
@@ -1362,6 +1362,7 @@
     <string name="search_source_addons">תוספים</string>
     <string name="search_addons_none">אין תוספים מופעלים. אפשר להוסיף אחד בהגדרות ← מקורות.</string>
     <string name="app_icon">סמל האפליקציה</string>
+    <string name="app_icon_themed_hint">כשסמלים לפי נושא מופעלים, משגרים תומכים מציגים את האות N של Nova בצבעי המערכת.</string>
     <string name="app_icon_default">ברירת מחדל</string>
     <string name="show_queue_history">הצגת היסטוריית התור</string>
     <string name="show_queue_history_subtitle">מציג עד 25 שירים שהושמעו מעל \"מתנגן עכשיו\" בתור</string>
@@ -1427,7 +1428,7 @@
     <string name="bit_perfect_output">פלט Bit-perfect</string>
     <string name="bit_perfect_bypassed_footer">פלט Bit-perfect מוכן, ולכן ההגדרות המעומעמות אינן פעילות ולא מתבקשות גרסאות Dolby Atmos. הן יפעלו שוב כשה-DAC ינותק או כשהמצב ייכבה.</string>
     <string name="bit_perfect_sheet_warning">שולח את הרצועה ל-DAC ללא שינוי. האקולייזר, נרמול העוצמה, ה-Crossfade, ה-Automix, מהירות ההשמעה ועוצמת הקול של Nova אינם פעילים.</string>
-    <string name="bit_perfect_mode_off_subtitle">השמע עובר דרך המיקסר של Android והאפקטים של NikoMusic.</string>
+    <string name="bit_perfect_mode_off_subtitle">השמע עובר דרך המיקסר של Android והאפקטים של Nova.</string>
     <string name="bit_perfect_mode_usb_android">USB DAC</string>
     <string name="bit_perfect_mode_usb_android_subtitle">Android 14 פותח את ה-DAC בקצב ובעומק הסיביות של כל רצועה, ללא מיקס וללא דגימה מחדש.</string>
     <string name="bit_perfect_requires_android_14">נדרש Android 14 ומעלה</string>
@@ -1613,17 +1614,17 @@
     <string name="daily_discovery_loading">התגליות של היום נבחרות עבורך…</string>
     <string name="daily_discovery_empty">כדאי להאזין לכמה שירים או לסמן לייק כדי לשפר את המלצות הבינה המלאכותית.</string>
     <string name="daily_discovery_offline_cached">מצב לא מקוון · מוצגות תגליות שמורות</string>
-    <string name="daily_discovery_offline_empty">אין חיבור לרשת. יש להתחבר שוב כדי לטעון את תגליות היום.</string>
+    <string name="daily_discovery_offline_empty">כדי ליצור מיקס ללא חיבור יש להוריד מוזיקה או להוסיף שירים מקומיים.</string>
     <string name="daily_discovery_opt_in_title">פתיחת תגליות היום עם בינה מלאכותית</string>
-    <string name="daily_discovery_opt_in_body">הפעלה של התאמה אישית תציע מדי יום אמנים לפי המועדפים, הדילוגים, מצבי הרוח והקצב והאנרגיה של AutoMix. נשלח רק סיכום טעם אנונימי, ללא חשבון Google או היסטוריית ההאזנה המלאה.</string>
+    <string name="daily_discovery_opt_in_body">Nova יוצרת מיקס יומי במכשיר הזה לפי היסטוריית ההאזנה, המועדפים, הדילוגים והמוזיקה השמורה שלך. ההעדפות והמשוב שלך נשארים כאן.</string>
     <string name="daily_discovery_enable_ai">הפעלת תגליות עם בינה מלאכותית</string>
     <string name="daily_discovery_privacy_controls">פרטיות ובינה מלאכותית</string>
     <string name="daily_discovery_privacy_title">התאמה אישית ופרטיות בבינה מלאכותית</string>
-    <string name="daily_discovery_privacy_subtitle">בחירה שקופה בשרת בשליטתך</string>
-    <string name="daily_discovery_privacy_body">כאשר התכונה פעילה, Nova שולחת לשרת סיכום של שירים מובילים, אמנים מועדפים, סגנונות, מצבי רוח, קצב ואנרגיה ממוצעים ומשוב על התגליות. מפתחות API אינם נשמרים ביישום.</string>
+    <string name="daily_discovery_privacy_subtitle">התאמה אישית במכשיר הזה</string>
+    <string name="daily_discovery_privacy_body">Nova יוצרת מיקס יומי במכשיר הזה לפי היסטוריית ההאזנה, המועדפים, הדילוגים והמוזיקה השמורה שלך. ההעדפות והמשוב שלך נשארים כאן.</string>
     <string name="daily_discovery_privacy_never_sent">אסימון הכניסה ל־Google, כתובת הדוא״ל, זמני ההאזנה המדויקים ומזהים אישיים לעולם אינם נשלחים.</string>
     <string name="daily_discovery_ai_personalization">תגליות היום עם בינה מלאכותית</string>
-    <string name="daily_discovery_ai_personalization_subtitle">שליחת סיכומי טעם אנונימיים לשרת ההמלצות</string>
+    <string name="daily_discovery_ai_personalization_subtitle">התאמה אישית במכשיר הזה</string>
     <string name="daily_discovery_show_on_home">הסתרת תגליות היום</string>
     <string name="daily_discovery_show_on_home_subtitle">הסרת תגליות היום ממסך הבית</string>
     <string name="daily_discovery_clear_data">ניקוי משוב הטעם והמטמון</string>

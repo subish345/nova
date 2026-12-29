@@ -68,7 +68,7 @@
         tools:node="remove" />
 
     <application
-        android:name=".NikoMusicApplication"
+        android:name=".NovaApplication"
         android:allowBackup="true"
         android:appCategory="audio"
         android:usesCleartextTraffic="false"
@@ -79,7 +79,7 @@
         android:localeConfig="@xml/locales_config"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.NikoMusic"
+        android:theme="@style/Theme.Nova"
         tools:targetApi="34">
 
         <!--
@@ -138,7 +138,7 @@
             android:exported="true"
             android:launchMode="singleTask"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
-            android:theme="@style/Theme.NikoMusic">
+            android:theme="@style/Theme.Nova">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <!--
@@ -146,7 +146,7 @@
                   the assistant, Android Auto's media list and the OEM pickers
                   that put up "Complete action using" all ask for
                   MAIN/APP_MUSIC by name and list whoever answers — a launcher
-                  entry alone is not enough, which is why NikoMusic was missing
+                  entry alone is not enough, which is why Nova was missing
                   from that dialog while every other player on the device was in
                   it.
                 -->
@@ -180,10 +180,10 @@
               tapped anywhere on the device.
 
               Not autoVerify. Verification is a claim to *own* these domains,
-              which NikoMusic doesn't — and on Android 12+ an app that has
+              which Nova doesn't — and on Android 12+ an app that has
               verified them (the YouTube Music app itself) takes the link
               without a dialog either way. Declaring the filter is what puts
-              NikoMusic in the "Open with" list once the user turns YT Music's
+              Nova in the "Open with" list once the user turns YT Music's
               "Open supported links" off; the SEND filter below is the path
               that always works, because sharing asks rather than routing.
 
@@ -240,12 +240,12 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data
-                    android:scheme="nikomusic"
+                    android:scheme="nova"
                     android:host="party" />
             </intent-filter>
 
             <!--
-              Share → NikoMusic, from YT Music's own share sheet or from
+              Share → Nova, from YT Music's own share sheet or from
               anywhere a link can be sent. The text is whatever the sending app
               wrote around the URL, so the URL is picked out of it rather than
               parsed whole.
@@ -742,7 +742,7 @@
         <!-- Where the Cast framework asks how this app wants to cast. -->
         <meta-data
             android:name="com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME"
-            android:value="com.music.nikomusic.playback.cast.CastOptionsProvider" />
+            android:value="com.music.nova.playback.cast.CastOptionsProvider" />
     </application>
 
 </manifest>

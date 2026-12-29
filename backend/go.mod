@@ -1,4 +1,4 @@
-module nikomusic/backend
+module nova/backend
 
 go 1.27.0
 

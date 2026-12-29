@@ -1,6 +1,6 @@
 /*
  * Beat This! beat/downbeat tracking and the open-unmix vocal mask, as the
- * phone runs them: a TypeScript port of NikoMusic's native front ends
+ * phone runs them: a TypeScript port of Nova's native front ends
  * (native/analyzer/mel_spectrogram.cpp, vocal_spectrogram.cpp) and of
  * BeatTracker.kt / VocalTracker.kt, which are themselves ported from Orchard
  * (https://github.com/SFG5453/Orchard).

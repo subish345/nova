@@ -1,5 +1,5 @@
 const shell = '/offline/index.html';
-const shellCache = 'niko-offline-shell-v1';
+const shellCache = 'nova-offline-shell-v1';
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(shellCache).then(cache => cache.add(shell)).then(() => self.skipWaiting()));
 });

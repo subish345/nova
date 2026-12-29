@@ -8,11 +8,11 @@ describe('useExtensionUpdate', () => {
 
   it('builds canonical zip download URLs next to extension.json', () => {
     vi.stubGlobal('location', { origin: 'http://localhost:5173' });
-    expect(downloadUrl('nikomusic-extension-chrome.zip')).toBe(
-      'http://localhost:5173/downloads/nikomusic-extension-chrome.zip',
+    expect(downloadUrl('nova-extension-chrome.zip')).toBe(
+      'http://localhost:5173/downloads/nova-extension-chrome.zip',
     );
-    expect(downloadUrl('nikomusic-extension-firefox.zip')).toBe(
-      'http://localhost:5173/downloads/nikomusic-extension-firefox.zip',
+    expect(downloadUrl('nova-extension-firefox.zip')).toBe(
+      'http://localhost:5173/downloads/nova-extension-firefox.zip',
     );
   });
 

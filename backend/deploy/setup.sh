@@ -35,20 +35,20 @@ if ! /usr/local/go/bin/go version 2>/dev/null | grep -q "go$GO_VERSION"; then
 fi
 
 echo "== build"
-id nikomusic >/dev/null 2>&1 || useradd --system --no-create-home --shell /usr/sbin/nologin nikomusic
-install -d -o nikomusic -g nikomusic /opt/nikomusic-jam
-(cd "$BACKEND_DIR" && /usr/local/go/bin/go build -o /opt/nikomusic-jam/server .)
-chown nikomusic:nikomusic /opt/nikomusic-jam/server
+id nova >/dev/null 2>&1 || useradd --system --no-create-home --shell /usr/sbin/nologin nova
+install -d -o nova -g nova /opt/nova-jam
+(cd "$BACKEND_DIR" && /usr/local/go/bin/go build -o /opt/nova-jam/server .)
+chown nova:nova /opt/nova-jam/server
 
 echo "== service"
-install -m 644 "$BACKEND_DIR/deploy/nikomusic-jam.service" /etc/systemd/system/nikomusic-jam.service
+install -m 644 "$BACKEND_DIR/deploy/nova-jam.service" /etc/systemd/system/nova-jam.service
 systemctl daemon-reload
-systemctl enable nikomusic-jam
-systemctl restart nikomusic-jam
+systemctl enable nova-jam
+systemctl restart nova-jam
 # The CPU keepalive burner is retired; clean it off VMs that still have it.
-if [ -f /etc/systemd/system/nikomusic-keepalive.service ]; then
-  systemctl disable --now nikomusic-keepalive || true
-  rm -f /etc/systemd/system/nikomusic-keepalive.service
+if [ -f /etc/systemd/system/nova-keepalive.service ]; then
+  systemctl disable --now nova-keepalive || true
+  rm -f /etc/systemd/system/nova-keepalive.service
   systemctl daemon-reload
 fi
 
@@ -76,25 +76,25 @@ UNIT
 systemctl daemon-reload
 
 echo "== deploy hook"
-echo "$DOMAIN" > /etc/nikomusic-domain
-install -m 755 "$BACKEND_DIR/deploy/nikomusic-deploy.sh" /usr/local/sbin/nikomusic-deploy
+echo "$DOMAIN" > /etc/nova-domain
+install -m 755 "$BACKEND_DIR/deploy/nova-deploy.sh" /usr/local/sbin/nova-deploy
 
 if [ -n "${DEPLOY_PUBKEY:-}" ]; then
   echo "== deploy user"
   # The GitHub Actions key may only run the deploy hook (forced command).
   id deploy >/dev/null 2>&1 || useradd --create-home --shell /bin/bash deploy
   install -d -m 700 -o deploy -g deploy /home/deploy/.ssh
-  printf 'command="sudo /usr/local/sbin/nikomusic-deploy",no-port-forwarding,no-X11-forwarding,no-agent-forwarding,no-pty %s\n' "$DEPLOY_PUBKEY" > /home/deploy/.ssh/authorized_keys
+  printf 'command="sudo /usr/local/sbin/nova-deploy",no-port-forwarding,no-X11-forwarding,no-agent-forwarding,no-pty %s\n' "$DEPLOY_PUBKEY" > /home/deploy/.ssh/authorized_keys
   chown deploy:deploy /home/deploy/.ssh/authorized_keys && chmod 600 /home/deploy/.ssh/authorized_keys
-  echo 'deploy ALL=(root) NOPASSWD: /usr/local/sbin/nikomusic-deploy' > /etc/sudoers.d/nikomusic-deploy
-  chmod 440 /etc/sudoers.d/nikomusic-deploy && visudo -cf /etc/sudoers.d/nikomusic-deploy
+  echo 'deploy ALL=(root) NOPASSWD: /usr/local/sbin/nova-deploy' > /etc/sudoers.d/nova-deploy
+  chmod 440 /etc/sudoers.d/nova-deploy && visudo -cf /etc/sudoers.d/nova-deploy
 fi
 
 echo "== kernel network limits"
 # The micro VM's default conntrack table is tiny (7680) and keeps an idle
 # established TCP flow for five days, which is how a crowd of phones that
 # vanish without a FIN would fill it. Give it room and a one-hour memory.
-cat > /etc/sysctl.d/90-nikomusic.conf <<'SYSCTL'
+cat > /etc/sysctl.d/90-nova.conf <<'SYSCTL'
 net.netfilter.nf_conntrack_max = 65536
 net.netfilter.nf_conntrack_tcp_timeout_established = 3600
 SYSCTL
@@ -108,43 +108,43 @@ if ! swapon --show --noheadings | grep -q .; then
   fallocate -l 2G /swapfile && chmod 600 /swapfile && mkswap /swapfile >/dev/null && swapon /swapfile
   grep -q '^/swapfile' /etc/fstab || echo '/swapfile none swap sw 0 0' >> /etc/fstab
 fi
-echo 'vm.swappiness = 1' > /etc/sysctl.d/91-nikomusic-swap.conf
-sysctl -q -p /etc/sysctl.d/91-nikomusic-swap.conf || true
+echo 'vm.swappiness = 1' > /etc/sysctl.d/91-nova-swap.conf
+sysctl -q -p /etc/sysctl.d/91-nova-swap.conf || true
 
 echo "== tcp buffers + health watchdog"
 # Smaller default TCP buffers so thousands of idle sockets cost less kernel memory.
-cat > /etc/sysctl.d/92-nikomusic-tcp.conf <<'SYSCTL'
+cat > /etc/sysctl.d/92-nova-tcp.conf <<'SYSCTL'
 net.ipv4.tcp_rmem = 4096 16384 262144
 net.ipv4.tcp_wmem = 4096 16384 262144
 SYSCTL
-sysctl -q -p /etc/sysctl.d/92-nikomusic-tcp.conf || true
-cat > /usr/local/sbin/nikomusic-watchdog <<'WATCHDOG'
+sysctl -q -p /etc/sysctl.d/92-nova-tcp.conf || true
+cat > /usr/local/sbin/nova-watchdog <<'WATCHDOG'
 #!/usr/bin/env bash
 # Restarts Caddy when the public health check has failed twice in a row. The 1 GB
 # VM can get wedged under a connection surge; this heals it within ~2 minutes
 # instead of waiting for a human. At most one restart per 5 minutes.
-DOMAIN="$(cat /etc/nikomusic-domain)"
-F=/run/nikomusic-watchdog.fails; L=/run/nikomusic-watchdog.last
+DOMAIN="$(cat /etc/nova-domain)"
+F=/run/nova-watchdog.fails; L=/run/nova-watchdog.last
 if curl -sk -m6 -o /dev/null -f --resolve "$DOMAIN:443:127.0.0.1" "https://$DOMAIN/healthz"; then echo 0 > $F; exit 0; fi
 n=$(( $(cat $F 2>/dev/null || echo 0) + 1 )); echo $n > $F
 [ "$n" -lt 2 ] && exit 0
 now=$(date +%s); last=$(cat $L 2>/dev/null || echo 0)
 [ $((now - last)) -lt 300 ] && exit 0
 echo $now > $L; echo 0 > $F
-logger -t nikomusic-watchdog "health check failed twice; restarting caddy"
+logger -t nova-watchdog "health check failed twice; restarting caddy"
 systemctl restart caddy
 WATCHDOG
-chmod 755 /usr/local/sbin/nikomusic-watchdog
-cat > /etc/systemd/system/nikomusic-watchdog.service <<'UNIT'
+chmod 755 /usr/local/sbin/nova-watchdog
+cat > /etc/systemd/system/nova-watchdog.service <<'UNIT'
 [Unit]
 Description=Restart Caddy if the health check keeps failing
 [Service]
 Type=oneshot
-ExecStart=/usr/local/sbin/nikomusic-watchdog
+ExecStart=/usr/local/sbin/nova-watchdog
 UNIT
-cat > /etc/systemd/system/nikomusic-watchdog.timer <<'UNIT'
+cat > /etc/systemd/system/nova-watchdog.timer <<'UNIT'
 [Unit]
-Description=Run the Niko Music health watchdog every minute
+Description=Run the Nova health watchdog every minute
 [Timer]
 OnBootSec=3min
 OnUnitActiveSec=60s
@@ -153,7 +153,7 @@ AccuracySec=5s
 WantedBy=timers.target
 UNIT
 systemctl daemon-reload
-systemctl enable --now nikomusic-watchdog.timer >/dev/null 2>&1 || true
+systemctl enable --now nova-watchdog.timer >/dev/null 2>&1 || true
 
 echo "== firewall"
 # Oracle's Ubuntu images ship an iptables REJECT rule that blocks everything

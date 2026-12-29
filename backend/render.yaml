@@ -1,4 +1,4 @@
-# Render blueprint for Niko Music Listen Together (Go backend)
+# Render blueprint for Nova Listen Together (Go backend)
 #
 # Deploy this service manually on Render Dashboard (Recommended):
 # - New -> Web Service, connect repo
@@ -13,7 +13,7 @@
 
 services:
   - type: web
-    name: nikomusic-listen-together
+    name: nova-listen-together
     runtime: go
     plan: free
     region: singapore

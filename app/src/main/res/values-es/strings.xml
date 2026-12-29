@@ -139,7 +139,7 @@
     <string name="widget_previous">Anterior</string>
     <string name="widget_artwork">Portada del álbum</string>
     <string name="widget_nothing_played">Aún no se ha reproducido nada</string>
-    <string name="widget_open_nikomusic">Abrir Nova</string>
+    <string name="widget_open_nova">Abrir Nova</string>
     <string name="widget_preview_title">Título de la canción</string>
     <string name="widget_preview_artist">Artista</string>
     <string name="widget_pill_label">Reproduciendo 4×1</string>
@@ -166,7 +166,7 @@
     <string name="cancel_all">Cancelar todo</string>
     <string name="language">Idioma</string>
     <string name="app_language">Idioma de la aplicación</string>
-    <string name="app_language_description">Elige el idioma que usa NikoMusic.</string>
+    <string name="app_language_description">Elige el idioma que usa Nova.</string>
     <string name="english">Inglés</string>
     <string name="spanish">Español</string>
     <string name="french">Francés</string>
@@ -313,7 +313,7 @@
     <string name="discord_presence_footer">La tarjeta se actualiza al cambiar la canción, la posición o el estado de reproducción. Se borra cuando la reproducción se detiene.</string>
     <string name="discord_show_audio_quality">Mostrar calidad de audio</string>
     <string name="discord_show_audio_quality_subtitle">Especificaciones Hi-Res, sin pérdida y Dolby en la tarjeta de estado</string>
-    <string name="discord_sign_in_footer">El inicio de sesión abre la página de Discord. No se escribe nada dentro de NikoMusic.</string>
+    <string name="discord_sign_in_footer">El inicio de sesión abre la página de Discord. No se escribe nada dentro de Nova.</string>
     <string name="discord_token">Token de Discord</string>
     <string name="discord_token_description">Pega el token de tu cuenta de Discord. Se guarda cifrado en este dispositivo y solo se envía a Discord.</string>
     <string name="discord_token_rejected">Discord rechazó ese token.</string>
@@ -348,7 +348,7 @@
     <string name="downloads_finished">Descargas · finalizadas</string>
     <string name="downloading_progress">Descargando · %1$d%%</string>
     <string name="starting">Iniciando</string>
-    <string name="saved_to_nikomusic_folder">Guardada en Music/NikoMusic</string>
+    <string name="saved_to_nova_folder">Guardada en Music/Nova</string>
     <string name="nothing_downloading">No hay descargas activas</string>
     <string name="nothing_to_explore">No hay nada para explorar ahora</string>
     <string name="no_youtube_music_results">No hay resultados de YouTube Music</string>
@@ -697,7 +697,7 @@
     </plurals>
     <string name="no_local_albums">Todavía no hay archivos asociados a un álbum o playlist. Descarga un álbum o una playlist completa para que aparezca aquí.</string>
     <string name="play_your_replay">Reproducir tu Replay</string>
-    <string name="counted_on_device_with_nikomusic">Calculado en este dispositivo con Nova</string>
+    <string name="counted_on_device_with_nova">Calculado en este dispositivo con Nova</string>
     <string name="this_month">Este mes</string>
     <string name="this_year">Este año</string>
     <string name="all_time">Todo el tiempo</string>
@@ -802,7 +802,7 @@
     <string name="listen_together_custom_server_dialog_message">Esta fiesta está alojada en un servidor externo:\n\n%1$s\n\n¿Quieres cambiar tu servidor de fiestas y unirte a la fiesta %2$s?</string>
     <string name="listen_together_custom_server_switch_and_join">Cambiar y unirse</string>
     <string name="listen_together_official_server_dialog_title">¿Cambiar al servidor oficial?</string>
-    <string name="listen_together_official_server_dialog_message">Esta fiesta está alojada en el servidor oficial de NikoMusic.\n\n¿Quieres volver al servidor oficial y unirte a la fiesta %1$s?</string>
+    <string name="listen_together_official_server_dialog_message">Esta fiesta está alojada en el servidor oficial de Nova.\n\n¿Quieres volver al servidor oficial y unirte a la fiesta %1$s?</string>
     <string name="listen_together_switch_failed_stayed_in_party">No se pudo unir a la fiesta: %1$s. Sigues en la fiesta %2$s.</string>
     <string name="listen_together_switch_failed">No se pudo unir a la fiesta: %1$s.</string>
     <string name="listen_together_ping">%1$d ms</string>
@@ -1325,6 +1325,7 @@
     <string name="search_source_addons">Addons</string>
     <string name="search_addons_none">No hay addons activados. Añade uno en Ajustes → Fuentes.</string>
     <string name="app_icon">Icono de la app</string>
+    <string name="app_icon_themed_hint">Con los iconos temáticos activados, los lanzadores compatibles muestran la N de Nova con los colores del sistema.</string>
     <string name="app_icon_default">Predeterminado</string>
     <string name="show_queue_history">Mostrar historial de la cola</string>
     <string name="show_queue_history_subtitle">Muestra hasta 25 canciones reproducidas antes de «Reproduciendo ahora» en la cola</string>
@@ -1389,8 +1390,8 @@
     <string name="font_footer">Clásica recupera la tipografía más gruesa y compacta que usaba la app antes de adaptarla a Apple Music.</string>
     <string name="bit_perfect_output">Salida bit-perfect</string>
     <string name="bit_perfect_bypassed_footer">La salida bit-perfect está lista, por lo que se omiten los ajustes atenuados y no se solicitan versiones Dolby Atmos. Vuelven a funcionar al desconectar el DAC o desactivar el modo.</string>
-    <string name="bit_perfect_sheet_warning">Envía la pista al DAC sin cambios. Se omiten el ecualizador, la normalización de volumen, el fundido cruzado, la mezcla automática, la velocidad de reproducción y el volumen de NikoMusic.</string>
-    <string name="bit_perfect_mode_off_subtitle">El audio pasa por el mezclador de Android y los efectos de NikoMusic.</string>
+    <string name="bit_perfect_sheet_warning">Envía la pista al DAC sin cambios. Se omiten el ecualizador, la normalización de volumen, el fundido cruzado, la mezcla automática, la velocidad de reproducción y el volumen de Nova.</string>
+    <string name="bit_perfect_mode_off_subtitle">El audio pasa por el mezclador de Android y los efectos de Nova.</string>
     <string name="bit_perfect_mode_usb_android">DAC USB</string>
     <string name="bit_perfect_mode_usb_android_subtitle">Android 14 abre el DAC con la frecuencia y la profundidad de bits de cada pista, sin mezclar ni remuestrear.</string>
     <string name="bit_perfect_requires_android_14">Requiere Android 14 o posterior</string>
@@ -1575,17 +1576,17 @@
     <string name="daily_discovery_loading">Seleccionando tus descubrimientos de hoy…</string>
     <string name="daily_discovery_empty">Escucha algunas canciones o marca las que te gustan para mejorar las recomendaciones de IA.</string>
     <string name="daily_discovery_offline_cached">Sin conexión · Se muestra la selección guardada</string>
-    <string name="daily_discovery_offline_empty">Sin conexión. Vuelve a conectarte para cargar la selección de hoy.</string>
+    <string name="daily_discovery_offline_empty">Descarga música o añade canciones locales para crear una mezcla sin conexión.</string>
     <string name="daily_discovery_opt_in_title">Activa el descubrimiento diario con IA</string>
-    <string name="daily_discovery_opt_in_body">Activa la personalización con IA para descubrir artistas cada día según tus favoritos, saltos, estados de ánimo y el tempo y la energía de AutoMix. Solo se envía un resumen anónimo de tus gustos, nunca tu cuenta de Google ni tu historial completo.</string>
+    <string name="daily_discovery_opt_in_body">Nova crea tu mezcla diaria en este dispositivo con tu historial, favoritos, canciones omitidas y música guardada. Tu perfil de gustos y tus opiniones se quedan aquí.</string>
     <string name="daily_discovery_enable_ai">Activar descubrimiento con IA</string>
     <string name="daily_discovery_privacy_controls">Privacidad e IA</string>
     <string name="daily_discovery_privacy_title">Personalización con IA y privacidad</string>
-    <string name="daily_discovery_privacy_subtitle">Selección en el servidor con transparencia y control total</string>
-    <string name="daily_discovery_privacy_body">Al activarlo, Nova envía al servidor un resumen de tus canciones, artistas, géneros, estados de ánimo, tempo y energía medios y opiniones sobre descubrimientos. La app nunca guarda claves de API.</string>
+    <string name="daily_discovery_privacy_subtitle">Personalización en este dispositivo</string>
+    <string name="daily_discovery_privacy_body">Nova crea tu mezcla diaria en este dispositivo con tu historial, favoritos, canciones omitidas y música guardada. Tu perfil de gustos y tus opiniones se quedan aquí.</string>
     <string name="daily_discovery_privacy_never_sent">Nunca enviamos tu token de acceso de Google, correo, horas exactas de escucha ni identificadores personales.</string>
     <string name="daily_discovery_ai_personalization">Descubrimiento diario con IA</string>
-    <string name="daily_discovery_ai_personalization_subtitle">Enviar resúmenes anónimos de tus gustos al servidor de IA</string>
+    <string name="daily_discovery_ai_personalization_subtitle">Personalización en este dispositivo</string>
     <string name="daily_discovery_show_on_home">Ocultar descubrimiento diario</string>
     <string name="daily_discovery_show_on_home_subtitle">Quitar la sección de descubrimiento diario del inicio</string>
     <string name="daily_discovery_clear_data">Borrar opiniones y caché de IA</string>

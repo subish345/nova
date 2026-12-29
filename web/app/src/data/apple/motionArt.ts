@@ -24,7 +24,7 @@ export const useAppleSettings = create<{
       setArtistArt: (artistArt) => set({ artistArt }),
       setMotion: (motion) => set({ motion }),
     }),
-    { name: 'nikomusic:apple', version: 1 },
+    { name: 'nova:apple', version: 1 },
   ),
 );
 

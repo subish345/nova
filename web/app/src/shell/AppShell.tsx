@@ -47,8 +47,8 @@ export function AppShell() {
   if (mobile) {
     banner = (
       <Banner
-        title="Niko Music is better in the app."
-        detail="Phone browsers can’t run the Niko Music extension. The Android app has everything."
+        title="Nova is better in the app."
+        detail="Phone browsers can’t run the Nova extension. The Android app has everything."
         action={
           config.androidAppUrl ? (
             <a className={bannerButtonClass} href={config.androidAppUrl} target="_blank" rel="noreferrer">
@@ -61,7 +61,7 @@ export function AppShell() {
   } else if (extension.state === 'missing' && !bannerDismissed) {
     banner = (
       <Banner
-        title="Play YouTube Music with the Niko Music extension."
+        title="Play YouTube Music with the Nova extension."
         detail="Playback, YouTube Music sign-in, Spotify and Discord need the extension. Addons and lyrics work without it."
         action={
           <PrefetchLink className={bannerButtonClass} to="/extension">
